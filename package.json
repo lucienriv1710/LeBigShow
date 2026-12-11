@@ -1,0 +1,26 @@
+{
+  "name": "lebigshow",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:sass": "sass public/assets/scss/main.scss public/assets/css/main.css --no-source-map",
+    "watch:sass": "sass public/assets/scss/main.scss public/assets/css/main.css --watch --no-source-map"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucienriv1710/LeBigShow.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/lucienriv1710/LeBigShow/issues"
+  },
+  "homepage": "https://github.com/lucienriv1710/LeBigShow#readme",
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}
