@@ -1,21 +1,21 @@
--- Active: 1793954588823@@127.0.0.1@3306@cours_pdo
+-- Active: 1775204244496@@127.0.0.1@3306@ateliers
 CREATE DATABASE IF NOT EXISTS BigShow CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE BigShow;
 CREATE TABLE Specialite (
     Id_Specialite INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    Titre_specialite VARCHAR(50) NOT NULL,
+    Titre_specialite ENUM('Design', 'Développement', 'Marketing') NOT NULL,
     PRIMARY KEY (Id_Specialite)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE Contrat (
     Id_Contrat INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    Intitule VARCHAR(30) NOT NULL,
+    Intitule ENUM('Stage', 'Alternance') NOT NULL,
     PRIMARY KEY (Id_Contrat)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE Classe (
     Id_Classe INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    Intitule VARCHAR(10) NOT NULL,
+    Intitule ENUM('B1', 'B2') NOT NULL,
     PRIMARY KEY (Id_Classe)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -23,7 +23,7 @@ CREATE TABLE Etudiant (
     Id_Etudiant INT UNSIGNED NOT NULL AUTO_INCREMENT,
     Nom VARCHAR(100) NOT NULL,
     Prenom VARCHAR(100) NOT NULL,
-    Accroche VARCHAR(255) NULL,
+    Description VARCHAR(255) NULL,
     Email VARCHAR(255) NOT NULL UNIQUE,
     Id_Classe INT UNSIGNED NOT NULL,
     Id_Specialite INT UNSIGNED NOT NULL,
@@ -38,12 +38,4 @@ CREATE TABLE CV (
     Id_Etudiant INT UNSIGNED NOT NULL,
     PRIMARY KEY (Id_CV),
     FOREIGN KEY (Id_Etudiant) REFERENCES Etudiant(Id_Etudiant) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE Recherche (
-    Id_Etudiant INT UNSIGNED NOT NULL,
-    Id_Contrat INT UNSIGNED NOT NULL,
-    PRIMARY KEY (Id_Etudiant, Id_Contrat),
-    FOREIGN KEY (Id_Etudiant) REFERENCES Etudiant(Id_Etudiant) ON DELETE CASCADE,
-    FOREIGN KEY (Id_Contrat) REFERENCES Contrat(Id_Contrat)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
