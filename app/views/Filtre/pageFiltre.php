@@ -22,8 +22,12 @@ function e(string $text): string
   <?php $publicBase = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/pageFiltre.php')), '/'); ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<<<<<<< HEAD
   <link rel="stylesheet" href="<?= htmlspecialchars($publicBase . '/assets/css/variables.css', ENT_QUOTES, 'UTF-8') ?>?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/variables.css') ?>">
   <link rel="stylesheet" href="<?= htmlspecialchars($publicBase . '/assets/css/filtres.css', ENT_QUOTES, 'UTF-8') ?>?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/filtres.css') ?>">
+=======
+  <link rel="stylesheet" href="assets/css/style.css">
+>>>>>>> d6f8cf0ec06eb122c0f1db4ca99a34a29a0748b3
 </head>
 <body>
   <div class="page">

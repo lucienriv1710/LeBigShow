@@ -18,30 +18,15 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;600;800&display=swap">
 </head>
 <body>
-    <header>
-        <a href="?url=index">Accueil</a>
-
-        <?php if (isset($_SESSION['user'])
-            && in_array($_SESSION['user']['role'] ?? '', ['admin', 'employee'], true)): ?>
-            <a href="?url=dashboard">Tableau de bord</a>
-        <?php endif; ?>
-
-        <?php if (isset($_SESSION['user'])): ?>
-            <a href="?url=logout">Se déconnecter</a>
-        <?php else: ?>
-            <a href="?url=login">Se connecter</a>
-        <?php endif; ?>
-        <?php if (!isset($_SESSION['user'])): ?>
-            <a href="?url=register">Créer un compte</a>
-        <?php endif; ?>
-    </header>
-
     <main class="l-main">
         <?= $content ?>
     </main>
+<<<<<<< HEAD
 
     <footer>
         <p>&copy; <?= date('Y') ?> Le big show</p>
     </footer>
+=======
+>>>>>>> d6f8cf0ec06eb122c0f1db4ca99a34a29a0748b3
 </body>
 </html>

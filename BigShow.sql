@@ -3,7 +3,7 @@ CREATE DATABASE IF NOT EXISTS BigShow CHARACTER SET utf8mb4 COLLATE utf8mb4_unic
 USE BigShow;
 CREATE TABLE IF NOT EXISTS Specialite (
     Id_Specialite INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    Titre_specialite ENUM('Design', 'Développement', 'Marketing') NOT NULL,
+    Titre_specialite ENUM('Design', 'Développement', 'Marketing', 'Global') NOT NULL,
     PRIMARY KEY (Id_Specialite)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -55,10 +55,25 @@ CREATE TABLE IF NOT EXISTS Candidature (
     FOREIGN KEY (Id_Contrat) REFERENCES Contrat(Id_Contrat)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS Demande (
+    Id_Demande INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    Id_Contrat INT UNSIGNED NULL,
+    Id_Classe INT UNSIGNED NOT NULL,
+    Id_Specialite INT UNSIGNED NOT NULL,
+    PRIMARY KEY (Id_Demande),
+    FOREIGN KEY (Id_Contrat) REFERENCES Contrat(Id_Contrat),
+    FOREIGN KEY (Id_Classe) REFERENCES Classe(Id_Classe),
+    FOREIGN KEY (Id_Specialite) REFERENCES Specialite(Id_Specialite)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 INSERT IGNORE INTO Specialite (Titre_specialite) VALUES
     ('Design'),
     ('Développement'),
-    ('Marketing');
+    ('Marketing'),
+    ('Global');
+
+ALTER TABLE Specialite
+    MODIFY Titre_specialite ENUM('Design', 'Développement', 'Marketing', 'Global') NOT NULL;
 
 INSERT IGNORE INTO Contrat (Intitule) VALUES
     ('Stage'),
