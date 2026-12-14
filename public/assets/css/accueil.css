@@ -3,7 +3,7 @@
 }
 
 * {
-    font-family: var(--font);
+    font-family: var(--font-main);
     font-weight: 600;
 }
 
@@ -40,13 +40,13 @@ b {
     font-weight: 800;
 }
 
-.hero{
+.hero {
     margin: auto;
     margin-top: 150px;
     width: fit-content;
 }
 
-.hero section{
+.hero section {
     margin-right: 0;
     margin-left: auto;
     display: flex;
@@ -54,26 +54,26 @@ b {
     align-items: center;
 }
 
-.break{
+.break {
     margin-top: 15px;
     width: 100px;
     height: 40px;
     border-radius: 20px;
 }
 
-.magenta{
-    background-color: var(--color-magenta);
+.pink {
+    background-color: var(--color-pink);
 }
 
-.bleu{
-    background-color: var(--color-bleu);
+.blue {
+    background-color: var(--color-blue);
 }
 
 @media (max-width: 768px) {
     :root {
         --padding-header: 15px 11px 0px 15px;
     }
-    h1{
-        font-size:50px;
+    h1 {
+        font-size: 50px;
     }
 }
