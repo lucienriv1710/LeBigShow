@@ -9,6 +9,32 @@
     --color-white: #ffffff;
     --color-surface: #f5f4f0;
     --color-muted: #6b665f;
+    --color-pure-black: #000000;
+    --color-focus: #273fd2;
+
+    /* ===== CVthèque ===== */
+    --filter-ink: #12100b;
+    --filter-muted: #696a70;
+    --filter-surface: #f3f2ef;
+    --filter-line: #dddeda;
+    --filter-photo: #e4e6e9;
+    --filter-blue: #2f5579;
+    --filter-teal: #70b6a8;
+    --filter-pink: #d24d8c;
+    --filter-divider: #ece9e1;
+    --filter-shadow-card: 0 24px 60px rgb(18 16 11 / 12%), 0 2px 8px rgb(18 16 11 / 6%);
+    --filter-shadow-peek: 0 16px 40px rgb(18 16 11 / 14%);
+
+    /* Alias historiques des règles de filtres */
+    --ink: var(--filter-ink);
+    --muted: var(--filter-muted);
+    --soft: var(--filter-surface);
+    --line: var(--filter-line);
+    --photo: var(--filter-photo);
+    --blue: var(--filter-blue);
+    --teal: var(--filter-teal);
+    --pink: var(--filter-pink);
+    --font: var(--font-main);
 
     /* Couleur du texte posé sur chaque fond */
     --on-pink: var(--color-white);
@@ -32,6 +58,7 @@
 
     /* ===== Espacements ===== */
     --space-2xs: 4px;
+    --space-3xs: 2px;
     --space-xs: 10px;
     --space-s: 16px;
     --space-m: 24px;
@@ -79,6 +106,21 @@
     --transition-fast: 0.15s;
     --focus-width: 3px;
     --focus-offset: 3px;
+
+    /* ===== Accueil ===== */
+    --home-header-padding: 30px 45px 0 60px;
+    --home-header-padding-mobile: 15px 11px 0 15px;
+    --home-button-radius: 30px;
+    --home-button-padding: 10px 20px;
+    --home-logo-height: 40px;
+    --home-title-size: 60px;
+    --home-title-size-mobile: 50px;
+    --home-title-line-height: 62px;
+    --home-hero-offset: 150px;
+    --home-break-margin: 15px;
+    --home-break-width: 100px;
+    --home-break-height: 40px;
+    --home-break-radius: 20px;
 }
 
 @media (max-width: 600px) {
@@ -91,5 +133,13 @@
         --tab-top: -18px;
         --tab-width: 64px;
         --tab-height: 20px;
+    }
+
+}
+
+@media (max-width: 768px) {
+    :root {
+        --home-header-padding: var(--home-header-padding-mobile);
+        --home-title-size: var(--home-title-size-mobile);
     }
 }

@@ -8,6 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Adopte un étudiant | <?= htmlspecialchars($title ?? '') ?></title>
+    <link rel="stylesheet" href="<?= htmlspecialchars($assetBase . 'variables.css', ENT_QUOTES, 'UTF-8') ?>?v=<?= filemtime(__DIR__ . '/../../public/assets/css/variables.css') ?>">
     <link rel="stylesheet" href="<?= htmlspecialchars($assetBase . 'main.css', ENT_QUOTES, 'UTF-8') ?>?v=<?= filemtime(__DIR__ . '/../../public/assets/css/main.css') ?>">
     <?php if (isset($styles) && is_array($styles)): ?>
         <?php foreach ($styles as $stylesheet): ?>
@@ -40,7 +41,7 @@
     </main>
 
     <footer>
-        <p>&copy; <?= date('Y') ?> Location de vélos</p>
+        <p>&copy; <?= date('Y') ?> Le big show</p>
     </footer>
 </body>
 </html>
