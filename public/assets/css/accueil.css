@@ -42,7 +42,7 @@ b {
 
 .hero {
     margin: auto;
-    margin-top: 150px;
+    margin-top: 100px;
     width: fit-content;
 }
 
@@ -54,11 +54,27 @@ b {
     align-items: center;
 }
 
+.under-hero{
+    justify-content: center;
+    display: flex;
+}
+
+.under-hero .bouton{
+    padding: 15px 60px;
+    margin-left: 20px;
+}
+
+.under-hero .bouton:hover{
+    border-bottom: 1px dotted #ccc;
+    filter: brightness(.8);
+}
+
 .break {
+    margin-left: 10px;
     margin-top: 15px;
     width: 100px;
     height: 40px;
-    border-radius: 20px;
+    border-radius: 30px;
 }
 
 .pink {
@@ -67,6 +83,16 @@ b {
 
 .blue {
     background-color: var(--color-blue);
+}
+
+.teal{
+    background-color: var(--color-teal);
+    color: var(--color-black);
+    border: none
+}
+
+.white{
+    background-color: var(--color-white);
 }
 
 @media (max-width: 768px) {
