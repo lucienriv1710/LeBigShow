@@ -72,6 +72,9 @@ function cardHTML(c) {
         </g>
         <path d="M91 168c11 18 29 18 38 0" fill="none" stroke="#12100b" stroke-width="10" stroke-linecap="round"/>
       </svg><span class="card__photo-label">Photo de ${esc(c.name)}</span>`;
+  const portfolio = c.portfolio && c.portfolio !== '#'
+    ? `<a class="card__cta" href="${esc(c.portfolio)}" target="_blank" rel="noopener">Voir le portfolio</a>`
+    : '<span class="card__cta" aria-disabled="true">Portfolio non renseigné</span>';
   return `
     <div class="card__photo">${photo}<div class="card__tags">${tagsHTML(c)}</div></div>
     <div class="card__body">
@@ -80,7 +83,7 @@ function cardHTML(c) {
       <hr>
       <p class="card__meta"><strong>Compétences</strong>${c.skills.map(esc).join(' · ')}</p>
       <p class="card__meta"><strong>Logiciels</strong>${c.tools.map(esc).join(' · ')}</p>
-      <a class="card__cta" href="${esc(c.portfolio)}" target="_blank" rel="noopener">Voir le portfolio</a>
+      ${portfolio}
     </div>`;
 }
 

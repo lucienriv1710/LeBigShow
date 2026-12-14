@@ -1,33 +1,34 @@
+<?php $assets = $baseUrl . '/assets/'; $cssDir = __DIR__ . '/../../public/assets/css/'; ?>
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
-    <?php
-    $assetBase = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/');
-    $assetBase = $assetBase . '/assets/css/';
-    ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Adopte un étudiant | <?= htmlspecialchars($title ?? '') ?></title>
-    <link rel="stylesheet" href="<?= htmlspecialchars($assetBase . 'variables.css', ENT_QUOTES, 'UTF-8') ?>?v=<?= filemtime(__DIR__ . '/../../public/assets/css/variables.css') ?>">
-    <link rel="stylesheet" href="<?= htmlspecialchars($assetBase . 'main.css', ENT_QUOTES, 'UTF-8') ?>?v=<?= filemtime(__DIR__ . '/../../public/assets/css/main.css') ?>">
-    <?php if (isset($styles) && is_array($styles)): ?>
-        <?php foreach ($styles as $stylesheet): ?>
-            <link rel="stylesheet" href="<?= htmlspecialchars($assetBase . ltrim($stylesheet, '/'), ENT_QUOTES, 'UTF-8') ?>">
-        <?php endforeach; ?>
-    <?php endif; ?>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;600;800&display=swap">
+    <title>Adopte un étudiant | <?= e($title ?? '') ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="<?= $assets ?>css/variables.css?v=<?= filemtime($cssDir . 'variables.css') ?>">
+    <link rel="stylesheet" href="<?= $assets ?>css/main.css?v=<?= filemtime($cssDir . 'main.css') ?>">
+    <?php foreach ($styles ?? [] as $style): ?>
+        <link rel="stylesheet" href="<?= $assets ?>css/<?= e($style) ?>?v=<?= filemtime($cssDir . $style) ?>">
+    <?php endforeach; ?>
 </head>
 
 <body>
-    <main class="l-main">
+    <div class="l-main">
         <?= $content ?>
-    </main>
+    </div>
 
-    <footer>
-        <p>&copy; <?= date('Y') ?> Le big show</p>
-    </footer>
+    <?php if ($showFooter ?? true): ?>
+        <footer>
+            <p>&copy; <?= date('Y') ?> Le big show</p>
+        </footer>
+    <?php endif; ?>
 
+    <?php foreach ($scripts ?? [] as $script): ?>
+        <script src="<?= $assets ?>js/<?= e($script) ?>"></script>
+    <?php endforeach; ?>
 </body>
 
 </html>

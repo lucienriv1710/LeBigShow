@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Core\Controller;
 use App\Models\Database;
 use PDO;
 use RuntimeException;
 
-class WizardController
+class WizardController extends Controller
 {
     private array $steps = [
         1 => [

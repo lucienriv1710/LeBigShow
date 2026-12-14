@@ -1,41 +1,13 @@
-<?php
-// Les boutons de filtres sont générés ici : pour ajouter une catégorie ou un niveau, on modifie ces tableaux.
-$categories = [
-    'market' => ['label' => 'Market'],
-    'crea'   => ['label' => 'Créa'],
-    'dev'    => ['label' => 'Dev'],
-];
-$contracts = ['Stage', 'Alternance'];
-$levels    = ['B1', 'B2'];
-
-function e(string $text): string
-{
-    return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
-}
-?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Je découvre - CVthèque La Manu</title>
-  <?php $publicBase = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/pageFiltre.php')), '/'); ?>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= $publicBase ?>/assets/css/variables.css">
-  <link rel="stylesheet" href="<?= $publicBase ?>/assets/css/filtres.css">
-</head>
-<body>
+<script>const API_URL = <?= json_encode($baseUrl . '/api/candidatures.php', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;</script>
   <div class="page">
 
     <header class="top">
       <div class="top__left">
-        <a class="round-btn" href="accueil.html" aria-label="Retour">
+        <a class="round-btn" href="?url=index" aria-label="Retour">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </a>
         <h1>Je découvre</h1>
       </div>
-      <a class="btn btn--outline" href="mailto:contact@lamanu.fr">Contact</a>
     </header>
 
     <nav class="filters" aria-label="Filtres">
@@ -63,7 +35,7 @@ function e(string $text): string
     </main>
 
     <footer class="bottom">
-      <a class="link" href="pageFiltre.php">Voir toute la CVthèque</a>
+      <a class="link" href="?url=pageFiltre">Voir toute la CVthèque</a>
       <div class="bottom__actions">
         <button class="btn btn--outline" id="random">Aléatoire</button>
         <a class="btn btn--dark" href="mailto:contact@lamanu.fr">Contacter La Manu</a>
@@ -71,8 +43,3 @@ function e(string $text): string
     </footer>
 
   </div>
-
-  <script>const API_URL = 'api/candidatures.php';</script>
-  <script src="assets/js/script.js"></script>
-</body>
-</html>

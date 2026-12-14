@@ -1,7 +1,13 @@
 <?php
 
+function e(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+}
+
 function render(string $view, array $data = []): void
 {
+    $baseUrl = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/');
     extract($data);
 
     ob_start();
