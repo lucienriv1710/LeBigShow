@@ -1,0 +1,206 @@
+.wizard,
+.wizard * {
+    box-sizing: border-box;
+}
+
+.wizard {
+    max-width: var(--wizard-max-width);
+    margin: 0 auto;
+    padding: var(--space-m) var(--space-m) 0;
+    font-family: var(--font-main);
+    color: var(--color-black);
+}
+
+/* ===== En-tête : retour + compteur ===== */
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back {
+    width: var(--back-size);
+    height: var(--back-size);
+    border: 0;
+    border-radius: var(--radius-round);
+    background: var(--color-surface);
+    color: var(--color-black);
+    font-size: var(--fs-back);
+    cursor: pointer;
+}
+
+.back::before {
+    content: var(--back-icon);
+}
+
+.back[hidden] {
+    display: block;
+    visibility: hidden;
+}
+
+.counter {
+    font-weight: var(--fw-semibold);
+    color: var(--color-muted);
+}
+
+/* ===== Barre de progression ===== */
+.progress {
+    display: flex;
+    gap: var(--progress-gap);
+    margin: var(--space-s) 0 var(--space-xl);
+}
+
+.progress span {
+    flex: 1;
+    height: var(--progress-height);
+    border-radius: var(--radius-bar);
+    background: var(--color-grey);
+}
+
+.progress span.active {
+    background: var(--color-black);
+}
+
+/* ===== Titre ===== */
+.wizard h1 {
+    max-width: var(--title-max-width);
+    margin: 0 0 var(--title-gap) var(--title-indent);
+    font-size: var(--fs-title);
+    font-weight: var(--fw-light);
+    line-height: var(--lh-title);
+    letter-spacing: var(--ls-title);
+}
+
+.wizard h1 strong {
+    font-weight: var(--fw-extrabold);
+}
+
+/* ===== Carte (commun aux deux mises en page) ===== */
+.card {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-inline: var(--card-padding-x);
+    border: 0;
+    border-radius: var(--radius-card);
+    background: var(--card-bg);
+    color: var(--card-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.card:hover {
+    transform: translateY(var(--card-hover-lift));
+}
+
+.card:focus-visible {
+    outline: var(--focus-width) solid var(--color-black);
+    outline-offset: var(--focus-offset);
+}
+
+.card > div > strong {
+    display: block;
+    font-size: var(--fs-card-title);
+    font-weight: var(--fw-extrabold);
+    letter-spacing: var(--ls-card-title);
+}
+
+.card > div > span {
+    display: block;
+    margin-top: var(--space-2xs);
+    font-size: var(--fs-card-text);
+}
+
+.card .arrow {
+    font-size: var(--fs-arrow);
+}
+
+/* ===== Mise en page "list" (étapes 2 et 3) ===== */
+.cards--list {
+    display: grid;
+    gap: var(--card-gap);
+    margin: 0 var(--cards-bleed-list);
+}
+
+.cards--list .card {
+    padding-block: var(--card-padding-y-list);
+}
+
+.cards--list .card:nth-child(1) { --card-bg: var(--color-pink);   --card-text: var(--on-pink); }
+.cards--list .card:nth-child(2) { --card-bg: var(--color-teal);   --card-text: var(--on-teal); }
+.cards--list .card:nth-child(3) { --card-bg: var(--color-orange); --card-text: var(--on-orange); }
+
+/* ===== Mise en page "stack" (étape 1, cartes empilées + onglets) ===== */
+.cards--stack {
+    margin: 0 var(--cards-bleed-stack);
+}
+
+.cards--stack .card {
+    margin-top: var(--card-overlap);
+    padding-block: var(--card-padding-y-stack);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.cards--stack .card:first-child {
+    margin-top: 0;
+}
+
+.cards--stack .card:last-child {
+    border-radius: var(--radius-card);
+}
+
+.cards--stack .card::before {
+    content: "";
+    position: absolute;
+    top: var(--tab-top);
+    left: var(--tab-left);
+    width: var(--tab-width);
+    height: var(--tab-height);
+    border-radius: var(--radius-tab) var(--radius-tab) 0 0;
+    background: var(--card-bg);
+}
+
+.cards--stack .card:nth-child(1) { --card-bg: var(--color-pink);   --card-text: var(--on-pink);   --tab-left: var(--tab-1-left); }
+.cards--stack .card:nth-child(2) { --card-bg: var(--color-blue);   --card-text: var(--on-blue);   --tab-left: var(--tab-2-left); }
+.cards--stack .card:nth-child(3) { --card-bg: var(--color-teal);   --card-text: var(--on-teal);   --tab-left: var(--tab-3-left); }
+.cards--stack .card:nth-child(4) { --card-bg: var(--color-orange); --card-text: var(--on-orange); --tab-left: var(--tab-4-left); }
+
+/* ===== Erreur ===== */
+.error {
+    margin: 0 var(--space-m) var(--space-s);
+    color: var(--color-pink);
+    font-weight: var(--fw-semibold);
+}
+
+/* ===== Écran final ===== */
+.recap {
+    margin: 0 0 var(--space-l);
+    padding: 0;
+    list-style: none;
+}
+
+.recap li {
+    padding: var(--space-s) 0;
+    border-bottom: 1px solid var(--color-grey);
+}
+
+.recap small {
+    display: block;
+    margin-bottom: var(--space-2xs);
+    color: var(--color-muted);
+}
+
+.btn {
+    padding: 14px var(--space-l);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-black);
+    color: var(--color-white);
+    font: inherit;
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+}

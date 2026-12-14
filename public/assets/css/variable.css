@@ -1,0 +1,95 @@
+:root {
+    /* ===== Couleurs ===== */
+    --color-blue: #1c4e6d;
+    --color-black: #13100d;
+    --color-orange: #f6a021;
+    --color-teal: #50b9a8;
+    --color-pink: #e02a88;
+    --color-grey: #e6e4de;
+    --color-white: #ffffff;
+    --color-surface: #f5f4f0;
+    --color-muted: #6b665f;
+
+    /* Couleur du texte posé sur chaque fond */
+    --on-pink: var(--color-white);
+    --on-blue: var(--color-white);
+    --on-teal: var(--color-black);
+    --on-orange: var(--color-black);
+
+    /* ===== Typographie ===== */
+    --font-main: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fs-title: clamp(2.25rem, 8vw, 3rem);
+    --fs-card-title: 1.5rem;
+    --fs-card-text: 1.05rem;
+    --fs-arrow: 1.5rem;
+    --fs-back: 1.6rem;
+    --fw-light: 300;
+    --fw-semibold: 600;
+    --fw-extrabold: 800;
+    --lh-title: 1.05;
+    --ls-title: -0.04em;
+    --ls-card-title: -0.02em;
+
+    /* ===== Espacements ===== */
+    --space-2xs: 4px;
+    --space-xs: 10px;
+    --space-s: 16px;
+    --space-m: 24px;
+    --space-l: 32px;
+    --space-xl: 40px;
+    --space-2xl: 56px;
+
+    /* ===== Rayons ===== */
+    --radius-card: 32px;
+    --radius-tab: 14px;
+    --radius-bar: 2px;
+    --radius-round: 50%;
+    --radius-pill: 999px;
+
+    /* ===== Wizard ===== */
+    --wizard-max-width: 720px;
+    --back-size: 52px;
+    --back-icon: "‹";
+    --progress-height: 4px;
+    --progress-gap: 10px;
+    --title-indent: 80px;
+    --title-max-width: 460px;
+    --title-gap: 48px;
+
+    /* ===== Cartes ===== */
+    --card-padding-x: 32px;
+    --card-padding-y-stack: var(--space-2xl);
+    --card-padding-y-list: 28px;
+    --card-overlap: -28px;
+    --card-gap: 12px;
+    --card-hover-lift: -4px;
+    --cards-bleed-stack: calc(var(--space-m) * -1);
+    --cards-bleed-list: -6px;
+
+    /* ===== Onglets (étape empilée) ===== */
+    --tab-width: 90px;
+    --tab-height: 26px;
+    --tab-top: -24px;
+    --tab-1-left: 18%;
+    --tab-2-left: 52%;
+    --tab-3-left: 14%;
+    --tab-4-left: 58%;
+
+    /* ===== Divers ===== */
+    --transition-fast: 0.15s;
+    --focus-width: 3px;
+    --focus-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    :root {
+        --title-indent: 0px;
+        --card-padding-x: 20px;
+        --card-padding-y-stack: 40px;
+        --card-padding-y-list: 22px;
+        --card-overlap: -20px;
+        --tab-top: -18px;
+        --tab-width: 64px;
+        --tab-height: 20px;
+    }
+}
