@@ -16,11 +16,11 @@ class Database
     {
         // Identifiants MAMP.
         $host = '127.0.0.1';
-        $dbname = 'location_velo';
+        $dbname = 'bigshow';
         $user = 'root';
         $pass = 'root';
         $charset = 'utf8mb4';
-        $port = 8889;
+        $port = 3306;
 
         $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=$charset";
 
