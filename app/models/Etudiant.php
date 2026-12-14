@@ -10,7 +10,7 @@ class Etudiant
     private string $nom;
     private string $prenom;
     private string $email;
-    private string $description;
+    private ?string $description;
 
     public function getId(): int
     {
@@ -52,23 +52,18 @@ class Etudiant
         $this->email = $email;
     }
 
-    /**
-     * Get the value of description
-     */ 
-    public function getdescription()
+    public function getDescription(): ?string
     {
         return $this->description;
     }
 
-    /**
-     * Set the value of description
-     *
-     * @return  self
-     */ 
-    public function setdescription($description)
+    public function setDescription(?string $description): void
     {
         $this->description = $description;
+    }
 
-        return $this;
+    public function setIdEtudiant(int $id): void
+    {
+        $this->setId($id);
     }
 }
