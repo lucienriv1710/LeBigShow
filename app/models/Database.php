@@ -14,13 +14,12 @@ class Database
 
     private function __construct()
     {
-        // Identifiants MAMP.
-        $host = '127.0.0.1';
-        $dbname = 'bigshow';
-        $user = 'root';
-        $pass = 'root';
+        $host = getenv('DB_HOST') ?: '127.0.0.1';
+        $dbname = getenv('DB_NAME') ?: 'BigShow';
+        $user = getenv('DB_USER') ?: 'root';
+        $pass = getenv('DB_PASSWORD') ?: 'root';
         $charset = 'utf8mb4';
-        $port = 3306;
+        $port = getenv('DB_PORT') ?: '3306';
 
         $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=$charset";
 

@@ -95,7 +95,7 @@ class WizardController
 
         \render('Wizzard/Wizard', [
             'title' => 'Wizard',
-            'styles' => ['variable.css', 'wizard.css'],
+            'styles' => ['wizard.css'],
             'steps' => $this->steps,
             'total' => $total,
             'step' => $step,

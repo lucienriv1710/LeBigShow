@@ -1,8 +1,8 @@
 <?php
 
 require_once __DIR__ . '/../vendor/autoload.php';
-require_once __DIR__ . '/../App/helpers/render.php';
-require_once __DIR__ . '/../App/helpers/hydrate.php';
+require_once __DIR__ . '/../app/helpers/render.php';
+require_once __DIR__ . '/../app/helpers/hydrate.php';
 
 use App\Controllers\WizardController;
 
@@ -11,11 +11,11 @@ session_start();
 
 $url = $_GET['url'] ?? 'index';
 
-$wizardController = new WizardController();
-
-
-match ($url) {
-    'dashboard'    => $dashboardController->index(),
-    'wizard'       => $wizardController->index(),
-    default        => $homeController->pageErreur(),
-};
+if ($url === 'wizard') {
+    $controller = new WizardController();
+    $controller->index();
+} elseif ($url === 'pageFiltre') {
+    require __DIR__ . '/../app/views/Filtre/pageFiltre.php';
+} else {
+    require __DIR__ . '/accueil.html';
+}
