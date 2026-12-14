@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+:root{
+    --padding-header : 30px 45px 0px 60px;
+    --font: "Manrope"
+}
+
+*{
+    font-family:var(--font);
+    font-weight: 600;
+}
+
+header{
+    display:flex;
+    justify-content: space-between;
+    padding: var(--padding-header);
+}
+
+header .contact{
+    box-sizing: border-box;
+    border-radius: 30px;
+    text-decoration: none;
+    color: black;
+    border: solid;
+    border-width: 1px;
+    border-color: black;
+    padding: 10px 20px;
+}
+
+header .logo{
+    height: 20px;
+}
