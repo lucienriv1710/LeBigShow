@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <?php
     $assetBase = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/');
@@ -17,16 +18,16 @@
     <?php endif; ?>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;600;800&display=swap">
 </head>
+
 <body>
     <main class="l-main">
         <?= $content ?>
     </main>
-<<<<<<< HEAD
 
     <footer>
         <p>&copy; <?= date('Y') ?> Le big show</p>
     </footer>
-=======
->>>>>>> d6f8cf0ec06eb122c0f1db4ca99a34a29a0748b3
+
 </body>
+
 </html>
