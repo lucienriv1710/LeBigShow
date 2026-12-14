@@ -78,7 +78,7 @@
     /* ===== Divers ===== */
     --transition-fast: 0.15s;
     --focus-width: 3px;
-    --focus-offset: 3px;
+    --focus-offset: 3px;    
 }
 
 @media (max-width: 600px) {
