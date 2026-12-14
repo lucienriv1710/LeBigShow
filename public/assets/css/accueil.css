@@ -29,6 +29,7 @@ header .logo {
 }
 
 h1 {
+    margin: 2px;
     font-size: 60px;
     font-weight: 300;
     text-align: center;
@@ -39,12 +40,40 @@ b {
     font-weight: 800;
 }
 
+.hero{
+    margin: auto;
+    margin-top: 150px;
+    width: fit-content;
+}
+
+.hero section{
+    margin-right: 0;
+    margin-left: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.break{
+    margin-top: 15px;
+    width: 100px;
+    height: 40px;
+    border-radius: 20px;
+}
+
+.magenta{
+    background-color: var(--color-magenta);
+}
+
+.bleu{
+    background-color: var(--color-bleu);
+}
+
 @media (max-width: 768px) {
     :root {
         --padding-header: 15px 11px 0px 15px;
     }
     h1{
         font-size:50px;
-        line-height: 52px;
     }
 }
