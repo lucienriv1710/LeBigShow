@@ -1,4 +1,4 @@
-<?php $assets = $baseUrl . '/assets/'; $cssDir = __DIR__ . '/../../public/assets/css/'; ?>
+<?php $assets = $baseUrl . '/assets/'; $cssDir = __DIR__ . '/../../public/assets/css/'; $jsDir = __DIR__ . '/../../public/assets/js/'; ?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -27,7 +27,7 @@
     <?php endif; ?>
 
     <?php foreach ($scripts ?? [] as $script): ?>
-        <script src="<?= $assets ?>js/<?= e($script) ?>"></script>
+        <script src="<?= $assets ?>js/<?= e($script) ?>?v=<?= filemtime($jsDir . $script) ?>"></script>
     <?php endforeach; ?>
 </body>
 

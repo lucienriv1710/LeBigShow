@@ -103,7 +103,62 @@ class WizardController extends Controller
             'data' => $data,
             'errors' => $errors,
             'done' => $step > $total,
+            'matches' => $step > $total ? $this->findMatching($data) : [],
         ]);
+    }
+
+    /**
+     * Cherche les candidatures qui correspondent aux réponses du wizard.
+     * UNE seule requête : le WHERE s'adapte aux réponses (pas une requête par combinaison).
+     */
+    private function findMatching(array $answers): array
+    {
+        if (!isset($answers['besoin'], $answers['contrat'], $answers['classe'])) {
+            return [];
+        }
+
+        $specialites = [
+            'visuels' => 'Design',
+            'web' => 'Développement',
+            'reseaux' => 'Marketing',
+            // 'global' absent exprès : "un peu de tout" = pas de filtre sur la spécialité
+        ];
+        $contrats = [
+            'stage' => 'Stage',
+            'alternance' => 'Alternance',
+            // 'sans_preference' absent exprès : pas de filtre sur le contrat
+        ];
+
+        $where = ['CL.Intitule = :classe'];
+        $params = ['classe' => strtoupper($answers['classe'])];
+
+        if (isset($specialites[$answers['besoin']])) {
+            $where[] = 'S.Titre_specialite = :specialite';
+            $params['specialite'] = $specialites[$answers['besoin']];
+        }
+        if (isset($contrats[$answers['contrat']])) {
+            $where[] = 'CO.Intitule = :contrat';
+            $params['contrat'] = $contrats[$answers['contrat']];
+        }
+
+        // Les morceaux du WHERE sont des chaînes écrites ici ; seules les valeurs passent par :param
+        $sql = 'SELECT E.Id_Etudiant, E.Prenom, E.Nom,
+                       C.Headline, C.Portfolio_url,
+                       CO.Intitule AS Contrat,
+                       CL.Intitule AS Classe,
+                       S.Titre_specialite AS Specialite
+                FROM Candidature C
+                INNER JOIN Etudiant E ON E.Id_Etudiant = C.Id_Etudiant
+                INNER JOIN Contrat CO ON CO.Id_Contrat = C.Id_Contrat
+                INNER JOIN Classe CL ON CL.Id_Classe = E.Id_Classe
+                INNER JOIN Specialite S ON S.Id_Specialite = E.Id_Specialite
+                WHERE ' . implode(' AND ', $where) . '
+                ORDER BY E.Prenom, E.Nom';
+
+        $statement = Database::getInstance()->getConnexion()->prepare($sql);
+        $statement->execute($params);
+
+        return $statement->fetchAll();
     }
 
     private function saveAnswers(array $answers): void
@@ -132,7 +187,7 @@ class WizardController extends Controller
 
         $statement = $pdo->prepare(
             'INSERT INTO Demande (Id_Contrat, Id_Classe, Id_Specialite)
-             VALUES (:contrat, :classe, :specialite)'
+            VALUES (:contrat, :classe, :specialite)'
         );
         $statement->execute([
             'contrat' => $contratId,

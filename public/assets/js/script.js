@@ -12,9 +12,158 @@ let candidates = [];   // rempli par l'API PHP
 const card = document.getElementById('card');
 const prevBtn = document.getElementById('prev');
 const nextBtn = document.getElementById('next');
+const stage = document.querySelector('.stage');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const mod = (n, m) => ((n % m) + m) % m;
+// ---------- Animations ----------
+// Principe : on ne déplace plus les vraies cartes. On crée des "fantômes" (clones) qui jouent
+// l'animation, pendant que la vraie carte affiche déjà la nouvelle candidature.
+//   - l'ancienne carte du milieu rétrécit et part prendre la place du voisin opposé
+//   - le voisin cliqué glisse au centre en grandissant (SANS déformation), puis se fond dans la vraie carte
+//   - les nouveaux voisins apparaissent en fondu à la fin
+const DURATION = 460;
+const EASE = 'cubic-bezier(.2, .75, .25, 1)';
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let touchStart = null;
+let dragState = null;
+let swipeAnimating = false;
+let animToken = 0;
+const running = new Set();   // animations en cours
+const ghosts = new Set();    // clones temporaires
+
+function clearDrag() {
+  card.classList.remove('is-dragging');
+  card.style.removeProperty('--swipe-drag-x');
+  card.style.removeProperty('--swipe-drag-rotation');
+}
+
+function play(el, keyframes, options = {}) {
+  const anim = el.animate(keyframes, { duration: DURATION, easing: EASE, ...options });
+  running.add(anim);
+  return anim.finished.catch(() => {});   // animation annulée = pas une erreur
+}
+
+// Petit fondu d'apparition (changement de filtre, aléatoire)
+function popIn(el) {
+  if (reduceMotion() || !el.animate) return;
+  el.animate([{ offset: 0, opacity: 0, scale: '0.96' }], { duration: 280, easing: EASE, fill: 'backwards' });
+}
+
+function makeGhost(el, css) {
+  const ghost = el.cloneNode(true);
+  ghost.removeAttribute('id');
+  ghost.removeAttribute('aria-live');
+  ghost.removeAttribute('aria-label');
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.setAttribute('inert', '');
+  ghost.classList.remove('is-dragging');
+  ghost.style.cssText = css;
+  ghosts.add(ghost);
+  return ghost;
+}
+
+function cancelSwipeAnimation() {
+  animToken++;
+  running.forEach((anim) => anim.cancel());
+  running.clear();
+  ghosts.forEach((ghost) => ghost.remove());
+  ghosts.clear();
+  swipeAnimating = false;
+  clearDrag();
+}
+
+// direction : +1 = candidature suivante, -1 = précédente
+// drag : position de la carte si on vient d'un swipe tactile (pour partir de là où le doigt l'a lâchée)
+function swipeTo(direction, drag = null) {
+  if (swipeAnimating || candidates.length < 2) { clearDrag(); return; }
+
+  if (reduceMotion() || !card.animate) {
+    clearDrag();
+    state.index = mod(state.index + direction, candidates.length);
+    render();
+    return;
+  }
+
+  const incoming = direction > 0 ? nextBtn : prevBtn;   // le voisin qui vient au centre
+  const outgoing = direction > 0 ? prevBtn : nextBtn;   // le voisin de l'autre côté
+  const hasPeeks = incoming.offsetParent !== null;      // masqué sur tablette
+
+  // 1. Mesures, AVANT de changer le contenu
+  const box = { left: card.offsetLeft, top: card.offsetTop, w: card.offsetWidth, h: card.offsetHeight };
+  let slot = box.w * 0.55;   // distance carte du milieu -> place d'un voisin
+  let shrink = 0.9;          // taille de la vieille carte quand elle devient voisine
+  let grow = 1;              // taille du voisin quand il arrive au centre
+  if (hasPeeks) {
+    const s = stage.getBoundingClientRect();
+    const p = incoming.getBoundingClientRect();
+    slot = Math.abs(p.left + p.width / 2 - (s.left + s.width / 2));
+    shrink = Math.min(0.95, (incoming.offsetWidth * 0.92) / box.w);
+    grow = Math.max(1, Math.min(box.w / incoming.offsetWidth, box.h / incoming.offsetHeight));
+  }
+
+  swipeAnimating = true;
+  const token = ++animToken;
+
+  // 2. Fantômes : copie de l'ancienne carte + copie du voisin cliqué
+  const ghostCard = makeGhost(card,
+    `position:absolute;left:${box.left}px;top:${box.top}px;width:${box.w}px;height:${box.h}px;margin:0;z-index:2;pointer-events:none;`);
+  stage.insertBefore(ghostCard, card);
+
+  let ghostPeek = null;
+  if (hasPeeks) {
+    ghostPeek = makeGhost(incoming, 'z-index:3;pointer-events:none;');
+    stage.append(ghostPeek);
+  }
+
+  // 3. La vraie carte prend tout de suite la nouvelle candidature
+  clearDrag();
+  state.index = mod(state.index + direction, candidates.length);
+  render();
+
+  // 4. Animations (toutes lancées en même temps, décalées par delay)
+  const jobs = [];
+
+  // 4a. Ancienne carte : elle part vers la place du voisin opposé en rétrécissant
+  const exitTo = { translate: `${-direction * slot}px 0`, rotate: `${-direction * 6}deg`, scale: String(shrink), opacity: 0 };
+  const exitFrames = [
+    ...(drag ? [{ translate: `${drag.x}px 0`, rotate: `${drag.rot}deg`, opacity: 1 }] : []),
+    { opacity: 0.85, offset: 0.45 },
+    exitTo,
+  ];
+  jobs.push(play(ghostCard, exitFrames, { duration: DURATION * 0.8, fill: 'forwards' }));
+
+  // 4b. Voisin cliqué : il glisse au centre, se redresse et grandit (échelle uniforme = pas de déformation), puis s'efface
+  if (ghostPeek) {
+    const center = `translate(-50%, -50%) translateX(0px) rotate(0deg) scale(${grow})`;
+    jobs.push(play(ghostPeek, [
+      { transform: center, opacity: 1, offset: 0.6 },
+      { transform: center, opacity: 0, offset: 1 },
+    ], { duration: DURATION, fill: 'forwards' }));
+  }
+
+  // 4c. Vraie carte : apparaît au centre pendant que le fantôme s'efface
+  const enterFrom = hasPeeks
+    ? { offset: 0, opacity: 0, scale: '0.94' }
+    : { offset: 0, opacity: 0, scale: '0.96', translate: `${direction * 60}px 0` };   // tablette : pas de voisins visibles
+  jobs.push(play(card, [enterFrom], { duration: DURATION * 0.7, delay: DURATION * 0.35, fill: 'backwards' }));
+
+  // 4d. Nouveaux voisins : fondu d'entrée une fois que tout s'est posé
+  [incoming, outgoing].forEach((peek) => {
+    if (peek.offsetParent === null) return;
+    const from = { offset: 0, opacity: 0, translate: peek === incoming ? `${direction * 70}px 0` : '0px 0px' };
+    jobs.push(play(peek, [from], { duration: DURATION * 0.55, delay: DURATION * 0.45, fill: 'backwards' }));
+  });
+
+  Promise.all(jobs).then(() => {
+    if (token !== animToken) return;   // une autre action a annulé entre-temps
+    ghosts.forEach((ghost) => ghost.remove());
+    ghosts.clear();
+    running.clear();
+    swipeAnimating = false;
+  });
+}
 
 // ---------- 3. Appel à l'API PHP ----------
 // Le filtrage se fait en SQL côté serveur : on envoie seulement les filtres actifs dans l'URL.
@@ -34,6 +183,7 @@ async function loadCandidates() {
     return;
   }
   render();
+  popIn(card);
 }
 
 // ---------- 4. Rendu ----------
@@ -119,9 +269,70 @@ function render() {
   }
 }
 
+stage.addEventListener('touchstart', (event) => {
+  if (swipeAnimating || event.touches.length !== 1) {
+    touchStart = null;
+    dragState = null;
+    clearDrag();
+    return;
+  }
+
+  const touch = event.touches[0];
+  touchStart = { x: touch.clientX, y: touch.clientY };
+  dragState = null;
+}, { passive: true });
+
+stage.addEventListener('touchmove', (event) => {
+  if (!touchStart || event.touches.length !== 1) return;
+
+  const touch = event.touches[0];
+  const deltaX = touch.clientX - touchStart.x;
+  const deltaY = touch.clientY - touchStart.y;
+
+  if (Math.abs(deltaX) < 8 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+
+  const dragX = Math.max(-260, Math.min(260, deltaX));
+  const rotation = Math.max(-8, Math.min(8, deltaX / 18));
+  dragState = { x: dragX, rot: rotation };
+  card.classList.add('is-dragging');
+  card.style.setProperty('--swipe-drag-x', `${dragX}px`);
+  card.style.setProperty('--swipe-drag-rotation', `${rotation}deg`);
+}, { passive: true });
+
+stage.addEventListener('touchend', (event) => {
+  const start = touchStart;
+  const drag = dragState;
+  touchStart = null;
+  dragState = null;
+
+  if (!start || event.changedTouches.length !== 1) {
+    clearDrag();
+    return;
+  }
+
+  const touch = event.changedTouches[0];
+  const deltaX = touch.clientX - start.x;
+  const deltaY = touch.clientY - start.y;
+
+  // Pas assez de mouvement : la carte revient à sa place
+  if (Math.abs(deltaX) < 55 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) {
+    clearDrag();
+    return;
+  }
+
+  swipeTo(deltaX < 0 ? 1 : -1, drag);
+}, { passive: true });
+
+stage.addEventListener('touchcancel', () => {
+  touchStart = null;
+  dragState = null;
+  clearDrag();
+}, { passive: true });
+
 // ---------- 5. Événements ----------
 document.querySelectorAll('.pill').forEach((pill) => {
   pill.addEventListener('click', () => {
+    cancelSwipeAnimation();
     const { group, value } = pill.dataset;
 
     if (group === 'category') {
@@ -142,17 +353,18 @@ document.querySelectorAll('.pill').forEach((pill) => {
   });
 });
 
-prevBtn.addEventListener('click', () => { state.index--; render(); });
-nextBtn.addEventListener('click', () => { state.index++; render(); });
+prevBtn.addEventListener('click', () => swipeTo(-1));
+nextBtn.addEventListener('click', () => swipeTo(1));
 
 document.getElementById('random').addEventListener('click', () => {
+  cancelSwipeAnimation();
   const n = candidates.length;
-  if (n > 1) { state.index = (state.index + 1 + Math.floor(Math.random() * (n - 1))) % n; render(); }
+  if (n > 1) { state.index = (state.index + 1 + Math.floor(Math.random() * (n - 1))) % n; render(); popIn(card); }
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft')  { state.index--; render(); }
-  if (e.key === 'ArrowRight') { state.index++; render(); }
+  if (e.key === 'ArrowLeft')  swipeTo(-1);
+  if (e.key === 'ArrowRight') swipeTo(1);
 });
 
 loadCandidates();

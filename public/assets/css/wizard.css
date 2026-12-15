@@ -134,6 +134,12 @@
 .cards--list .card:nth-child(2) { --card-bg: var(--color-teal);   --card-text: var(--on-teal); }
 .cards--list .card:nth-child(3) { --card-bg: var(--color-orange); --card-text: var(--on-orange); }
 
+.cards--classe .card:nth-child(1),
+.cards--classe .card:nth-child(2) {
+    --card-bg: var(--color-grey);
+    --card-text: var(--color-black);
+}
+
 /* ===== Mise en page "stack" (étape 1, cartes empilées + onglets) ===== */
 .cards--stack {
     margin: 0 var(--cards-bleed-stack);
@@ -203,4 +209,59 @@
     font: inherit;
     font-weight: var(--fw-semibold);
     cursor: pointer;
+}
+
+/* ===== Résultats : profils qui correspondent ===== */
+.matches {
+    margin: 0 0 var(--space-l);
+}
+
+.matches h2 {
+    margin: 0 0 var(--space-s);
+    font-size: var(--fs-card-title);
+    font-weight: var(--fw-extrabold);
+    letter-spacing: var(--ls-card-title);
+}
+
+.matches__empty {
+    color: var(--color-muted);
+}
+
+.match {
+    margin-bottom: var(--space-s);
+    padding: var(--space-m);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+}
+
+.match h3 {
+    margin: 0 0 var(--space-2xs);
+    font-size: var(--fs-card-title);
+    font-weight: var(--fw-extrabold);
+}
+
+.match__headline {
+    margin: 0 0 var(--space-xs);
+    color: var(--color-muted);
+}
+
+.match__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 var(--space-xs);
+}
+
+.match__tags span {
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    font-size: 0.85rem;
+    font-weight: var(--fw-semibold);
+}
+
+.match__link {
+    color: var(--color-black);
+    font-weight: var(--fw-semibold);
+    text-underline-offset: 4px;
 }

@@ -3,6 +3,7 @@ if (!isset($done, $steps, $data, $step, $total, $errors)) {
     header('Location: ../../../public/index.php?url=wizard');
     exit;
 }
+$matches = $matches ?? [];
 ?>
 <div class="wizard">
     <form method="post">
@@ -18,6 +19,34 @@ if (!isset($done, $steps, $data, $step, $total, $errors)) {
                     <?php endforeach; ?>
                 <?php endforeach; ?>
             </ul>
+
+            <section class="matches" aria-labelledby="matches-title">
+                <h2 id="matches-title">
+                    <?= count($matches) ?> profil<?= count($matches) > 1 ? 's' : '' ?> pour vous
+                </h2>
+
+                <?php if ($matches === []): ?>
+                    <p class="matches__empty">
+                        Aucun profil ne correspond exactement à vos critères.
+                        <a href="?url=pageFiltre">Voir toute la CVthèque</a>
+                    </p>
+                <?php else: ?>
+                    <?php foreach ($matches as $match): ?>
+                        <article class="match">
+                            <h3><?= e($match['Prenom'] . ' ' . $match['Nom']) ?></h3>
+                            <p class="match__headline"><?= e($match['Headline']) ?></p>
+                            <p class="match__tags">
+                                <span><?= e($match['Contrat']) ?></span>
+                                <span><?= e($match['Classe']) ?></span>
+                                <span><?= e($match['Specialite']) ?></span>
+                            </p>
+                            <?php if ($match['Portfolio_url'] !== '#'): ?>
+                                <a class="match__link" href="<?= e($match['Portfolio_url']) ?>" target="_blank" rel="noopener">Voir le portfolio</a>
+                            <?php endif; ?>
+                        </article>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </section>
 
             <button class="btn" type="submit" name="reset" value="1">Recommencer</button>
         <?php else: ?>
@@ -42,7 +71,7 @@ if (!isset($done, $steps, $data, $step, $total, $errors)) {
                     <div class="error"><?= htmlspecialchars($errors[$name], ENT_QUOTES, 'UTF-8') ?></div>
                 <?php endif; ?>
 
-                <div class="cards cards--<?= htmlspecialchars($field['layout'], ENT_QUOTES, 'UTF-8') ?>">
+                <div class="cards cards--<?= htmlspecialchars($field['layout'], ENT_QUOTES, 'UTF-8') ?> cards--<?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>">
                     <?php foreach ($field['options'] as $value => [$title, $subtitle]): ?>
                         <button class="card" type="submit" name="<?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>" value="<?= htmlspecialchars($value, ENT_QUOTES, 'UTF-8') ?>">
                             <div>
