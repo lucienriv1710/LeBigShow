@@ -90,7 +90,7 @@
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: transform var(--transition-fast);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .card:hover {
@@ -264,4 +264,145 @@
     color: var(--color-black);
     font-weight: var(--fw-semibold);
     text-underline-offset: 4px;
+}
+
+/* =====================================================================
+   DESKTOP (le reste du fichier est mobile first)
+   - 768px et + : conteneur plus large, étape 1 = cartes empilées en "dossier"
+     avec étiquettes (en plus grand), étapes 2 et 3 = cartes côte à côte
+   - 1100px et + : conteneur encore plus large
+   ===================================================================== */
+@media (min-width: 768px) {
+    .wizard {
+        /* On redéfinit les variables du wizard pour grand écran */
+        --wizard-max-width: 960px;
+        --title-max-width: 760px;
+        --title-gap: 48px;
+        --fs-title: clamp(3rem, 5vw, 4.25rem);
+        --fs-card-title: 1.75rem;
+        --fs-card-text: 1.05rem;
+        --fs-arrow: 1.75rem;
+        --progress-height: 6px;
+        --card-padding-x: 32px;
+        --card-padding-y-stack: 52px;
+        --card-overlap: -40px;
+        --tab-width: 130px;
+        --tab-height: 34px;
+        --tab-top: -32px;
+        --card-padding-y-list: 32px;
+        --card-hover-lift: -6px;
+
+        padding: var(--space-xl) var(--space-l) var(--space-2xl);
+    }
+
+    .progress {
+        margin: var(--space-m) 0 var(--space-2xl);
+    }
+
+    .back {
+        transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .back:hover {
+        background: var(--color-black);
+        color: var(--color-white);
+    }
+
+    .error {
+        margin: 0 0 var(--space-s);
+    }
+
+    /* --- Flèche : petit décalage au survol (toutes les cartes) --- */
+    .card .arrow {
+        transition: transform var(--transition-fast);
+    }
+
+    .card:hover .arrow {
+        transform: translateX(6px);
+    }
+
+    /* --- Étapes 2 et 3 : cartes verticales côte à côte --- */
+    .cards--list .card {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--space-l);
+        min-height: 240px;
+    }
+
+    .cards--list .card:hover {
+        box-shadow: 0 18px 40px rgb(19 16 13 / 16%);
+    }
+
+    .cards--list .card .arrow {
+        align-self: flex-end;
+    }
+
+    /* Étapes 2 et 3 : autant de colonnes que de choix (3 pour le contrat, 2 pour le niveau) */
+    .cards--list {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: var(--space-s);
+        margin: 0;
+    }
+
+    /* --- Écran final --- */
+    .recap {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-s);
+    }
+
+    .recap li {
+        padding: var(--space-s) var(--space-m);
+        border: 1px solid var(--color-grey);
+        border-radius: 20px;
+    }
+
+    .matches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: var(--space-s);
+    }
+
+    .matches h2,
+    .matches__empty {
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+
+    .match {
+        margin-bottom: 0;
+    }
+
+    .btn {
+        padding: 16px var(--space-xl);
+        transition: background-color var(--transition-fast);
+    }
+
+    .btn:hover {
+        background: var(--color-blue);
+    }
+}
+
+@media (min-width: 1100px) {
+    .wizard {
+        --wizard-max-width: 1120px;
+        padding-top: var(--space-2xl);
+    }
+
+    .cards--list .card {
+        min-height: 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card .arrow {
+        transition: none;
+    }
+
+    .card:hover,
+    .card:hover .arrow {
+        transform: none;
+    }
 }
