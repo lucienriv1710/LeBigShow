@@ -1,19 +1,19 @@
 <header>
-    <img src="<?= $baseUrl ?>/assets/img/logo.svg" alt="logo" class="logo" />
+    <img src="<?= $baseUrl ?>/assets/img/logo-la-manu.svg?v=<?= filemtime(__DIR__ . '/../../../public/assets/img/logo-la-manu.svg') ?>" alt="La Manu" class="logo" />
     <a href="?url=pageFiltre" class="bouton">Découvrir</a>
 </header>
 
 <section class="hero">
     <section>
-        <h1>Vos projets</h1>
+        <h1>Un projet</h1>
         <div class="break pink"></div>
     </section>
 
-    <h1>n'attendent pas.</h1>
+    <h1> à mener ?</h1>
 
-    <h1><b> Nos étudiants </b></h1>
+    <h1><b>Un profil</b></h1>
     <section>
-        <h1><b> sont là. </b></h1>
+        <h1><b> à trouver </b></h1>
         <div class="break blue"></div>
     </section>
     <p>Stages & alternances B1/B2 · Sans frais de recrutement</p>
