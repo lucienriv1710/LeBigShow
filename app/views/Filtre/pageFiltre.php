@@ -1,6 +1,11 @@
 <script>const API_URL = <?= json_encode($baseUrl . '/api/candidatures.php', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;</script>
   <div class="page">
 
+    <?php if (!empty($_SESSION['candidat_success'])): ?>
+      <p class="candidate-success"><?= e($_SESSION['candidat_success']) ?></p>
+      <?php unset($_SESSION['candidat_success']); ?>
+    <?php endif; ?>
+
     <header class="top">
       <div class="top__left">
         <a class="round-btn" href="?url=index" aria-label="Retour">
@@ -8,6 +13,17 @@
         </a>
         <h1>Je découvre</h1>
       </div>
+      <div class="candidate-modal" id="candidate-modal" hidden>
+        <div class="candidate-modal__panel" role="dialog" aria-modal="true" aria-labelledby="candidate-modal-title">
+          <div class="candidate-modal__top">
+            <h2 id="candidate-modal-title"></h2>
+            <button class="candidate-modal__close" type="button" aria-label="Fermer">&times;</button>
+          </div>
+          <p class="candidate-modal__description"></p>
+          <div class="candidate-modal__links"></div>
+        </div>
+      </div>
+      <a class="candidate-add" href="?url=ajouterCandidat">Ajouter candidat</a>
     </header>
 
     <nav class="filters" aria-label="Filtres">

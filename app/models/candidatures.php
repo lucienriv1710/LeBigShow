@@ -17,11 +17,14 @@ try {
                 E.Id_Etudiant,
                 E.Prenom,
                 E.Nom,
+                E.Description,
                 C.Headline,
                 C.Competences,
                 C.Logiciels,
                 C.Photo,
                 C.Portfolio_url,
+                C.Github_url,
+                C.Linkedin_url,
                 CO.Intitule AS Contract,
                 CL.Intitule AS Level,
                 S.Titre_specialite AS Category
@@ -65,7 +68,10 @@ try {
                 'skills' => explode(',', $row['Competences']),
                 'tools' => $row['Logiciels'] ? explode(',', $row['Logiciels']) : [],
                 'photo' => $row['Photo'],
-                'portfolio' => $row['Portfolio_url']
+                'description' => $row['Description'] ?? $row['Headline'],
+                'portfolio' => $row['Portfolio_url'],
+                'github' => $row['Github_url'],
+                'linkedin' => $row['Linkedin_url']
             ];
         }
     }

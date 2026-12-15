@@ -13,6 +13,7 @@ const card = document.getElementById('card');
 const prevBtn = document.getElementById('prev');
 const nextBtn = document.getElementById('next');
 const stage = document.querySelector('.stage');
+const candidateModal = document.getElementById('candidate-modal');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const mod = (n, m) => ((n % m) + m) % m;
@@ -267,6 +268,46 @@ function render() {
     nextBtn.innerHTML = peekHTML(candidates[mod(state.index + 1, candidates.length)]);
   }
 }
+
+function openCandidateModal(candidate) {
+  if (!candidateModal) return;
+  candidateModal.querySelector('#candidate-modal-title').textContent = candidate.name;
+  candidateModal.querySelector('.candidate-modal__description').textContent =
+    candidate.description || candidate.headline || 'Aucune description renseignée.';
+
+  const links = candidateModal.querySelector('.candidate-modal__links');
+  links.innerHTML = '';
+  if (candidate.github) {
+    links.insertAdjacentHTML('beforeend', `<a href="${esc(candidate.github)}" target="_blank" rel="noopener">GitHub</a>`);
+  }
+  if (candidate.linkedin) {
+    links.insertAdjacentHTML('beforeend', `<a href="${esc(candidate.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
+  }
+  if (candidate.portfolio && candidate.portfolio !== '#') {
+    links.insertAdjacentHTML('beforeend', `<a href="${esc(candidate.portfolio)}" target="_blank" rel="noopener">Portfolio</a>`);
+  }
+
+  links.insertAdjacentHTML('beforeend',
+    `<form class="candidate-modal__delete" action="?url=supprimerCandidat" method="post" onsubmit="return confirm('Supprimer ce candidat ?')">
+      <input type="hidden" name="id" value="${esc(candidate.id)}">
+      <button type="submit">Supprimer</button>
+    </form>`);
+
+  candidateModal.hidden = false;
+}
+
+card.addEventListener('click', (event) => {
+  if (event.target.closest('a, button')) return;
+  if (candidates.length > 0) openCandidateModal(candidates[state.index]);
+});
+
+candidateModal?.querySelector('.candidate-modal__close').addEventListener('click', () => {
+  candidateModal.hidden = true;
+});
+
+candidateModal?.addEventListener('click', (event) => {
+  if (event.target === candidateModal) candidateModal.hidden = true;
+});
 
 stage.addEventListener('touchstart', (event) => {
   if (swipeAnimating || event.touches.length !== 1) {
