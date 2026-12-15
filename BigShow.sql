@@ -49,6 +49,8 @@ CREATE TABLE IF NOT EXISTS Candidature (
     Logiciels VARCHAR(255) NULL,
     Photo VARCHAR(255) NULL,
     Portfolio_url VARCHAR(255) NOT NULL DEFAULT '#',
+    Github_url VARCHAR(255) NULL,
+    Linkedin_url VARCHAR(255) NULL,
     PRIMARY KEY (Id_Candidature),
     UNIQUE KEY Unq_Candidature_Etudiant (Id_Etudiant),
     FOREIGN KEY (Id_Etudiant) REFERENCES Etudiant(Id_Etudiant) ON DELETE CASCADE,
@@ -72,6 +74,10 @@ ALTER TABLE Etudiant
 
 ALTER TABLE Candidature
     MODIFY Logiciels VARCHAR(255) NULL;
+
+ALTER TABLE Candidature
+    ADD COLUMN IF NOT EXISTS Github_url VARCHAR(255) NULL,
+    ADD COLUMN IF NOT EXISTS Linkedin_url VARCHAR(255) NULL;
 
 INSERT IGNORE INTO Specialite (Titre_specialite) VALUES
     ('Design'),
@@ -124,10 +130,10 @@ WHERE E.Email = 'lucien.mbb@example.com';
 INSERT IGNORE INTO Candidature
     (Id_Etudiant, Id_Contrat, Headline, Competences, Logiciels, Photo, Portfolio_url)
 SELECT E.Id_Etudiant,
-       (SELECT Id_Contrat FROM Contrat WHERE Intitule = 'Stage'),
+       (SELECT Id_Contrat FROM Contrat WHERE Intitule = 'Stage + Alternance'),
        'Designer UI/UX : identité et expériences digitales.',
-       'Figma,Prototypage,Design system',
-       'Figma,Adobe XD,Illustrator',
+       '',
+       '',
        NULL,
        '#'
 FROM Etudiant E
@@ -287,3 +293,6 @@ WHERE E.Email = 'candidat-crea@example.com';
 
 DELETE FROM Etudiant
 WHERE Email IN ('camille.martin@example.com', 'alex.durand@example.com');
+
+DELETE FROM Candidature;
+DELETE FROM Etudiant;

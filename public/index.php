@@ -7,6 +7,7 @@ require_once __DIR__ . '/../app/helpers/hydrate.php';
 use App\Controllers\HomeController;
 use App\Controllers\FiltreController;
 use App\Controllers\WizardController;
+use App\Controllers\CandidatController;
 
 date_default_timezone_set('Europe/Paris');
 session_start();
@@ -16,10 +17,13 @@ $url = $_GET['url'] ?? 'index';
 $homeController   = new HomeController();
 $filtreController = new FiltreController();
 $wizardController = new WizardController();
+$candidatController = new CandidatController();
 
 match ($url) {
     'index'      => $homeController->index(),
     'pageFiltre' => $filtreController->index(),
+    'ajouterCandidat' => $candidatController->create(),
+    'sauvegarderCandidat' => $candidatController->store(),
     'wizard'     => $wizardController->index(),
     default      => $homeController->pageErreur(),
 };
