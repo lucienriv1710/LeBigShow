@@ -4,10 +4,11 @@ require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../app/helpers/render.php';
 require_once __DIR__ . '/../app/helpers/hydrate.php';
 
-use App\Controllers\HomeController;
-use App\Controllers\FiltreController;
-use App\Controllers\WizardController;
 use App\Controllers\CandidatController;
+use App\Controllers\FiltreController;
+use App\Controllers\HomeController;
+use App\Controllers\WizardController;
+use App\Models\Database;
 
 date_default_timezone_set('Europe/Paris');
 session_start();
