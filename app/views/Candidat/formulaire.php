@@ -86,6 +86,11 @@
       <input type="url" name="linkedin" placeholder="https://linkedin.com/in/...">
     </label>
 
+    <label>
+      Portfolio
+      <input type="url" name="portfolio" placeholder="https://mon-portfolio.com">
+    </label>
+
     <button class="candidate-submit" type="submit">Ajouter le candidat</button>
   </form>
 </div>

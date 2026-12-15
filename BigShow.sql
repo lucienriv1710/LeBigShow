@@ -290,9 +290,3 @@ SELECT E.Id_Etudiant,
        '#'
 FROM Etudiant E
 WHERE E.Email = 'candidat-crea@example.com';
-
-DELETE FROM Etudiant
-WHERE Email IN ('camille.martin@example.com', 'alex.durand@example.com');
-
-DELETE FROM Candidature;
-DELETE FROM Etudiant;

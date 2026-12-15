@@ -34,6 +34,14 @@ class CandidatController extends Controller
         $logiciels = $this->liste($_POST['logiciels'] ?? '');
         $github = trim($_POST['github'] ?? '');
         $linkedin = trim($_POST['linkedin'] ?? '');
+        $portfolio = trim($_POST['portfolio'] ?? '');
+
+        foreach ([$github, $linkedin, $portfolio] as $lien) {
+            if ($lien !== '' && !filter_var($lien, FILTER_VALIDATE_URL)) {
+                $_SESSION['candidat_erreur'] = 'Les liens doivent commencer par https:// ou http://';
+                $this->redirect('?url=ajouterCandidat');
+            }
+        }
 
         if ($prenom === '' || $nom === '' || $email === '' || $description === ''
             || !in_array($niveau, ['B1', 'B2'], true)
@@ -98,7 +106,7 @@ class CandidatController extends Controller
                 'competences' => implode(',', $competences),
                 'logiciels' => implode(',', $logiciels),
                 'photo' => $photo,
-                'portfolio' => '#',
+                'portfolio' => $portfolio !== '' ? $portfolio : '#',
                 'github' => $github,
                 'linkedin' => $linkedin,
             ]);
