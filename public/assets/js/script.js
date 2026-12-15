@@ -189,7 +189,6 @@ async function loadCandidates() {
 // ---------- 4. Rendu ----------
 function tagsHTML(c) {
   return `
-    <span class="tag tag--dark">${esc(c.contract)}</span>
     <span class="tag">${esc(c.level)}</span>
     <span class="tag tag--blue">${esc(CATEGORIES[c.category].label)}</span>`;
 }
