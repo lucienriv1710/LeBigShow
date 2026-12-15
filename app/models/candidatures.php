@@ -57,13 +57,13 @@ try {
         if ($ok) {
             $candidates[] = [
                 'id' => $row['Id_Etudiant'],
-                'name' => $row['Prenom'] . ' ' . $row['Nom'],
+                'name' => trim($row['Prenom'] . ' ' . $row['Nom']) ?: 'Candidat anonyme',
                 'category' => $categoryKey,
                 'contract' => $row['Contract'],
                 'level' => $row['Level'],
                 'headline' => $row['Headline'],
                 'skills' => explode(',', $row['Competences']),
-                'tools' => explode(',', $row['Logiciels']),
+                'tools' => $row['Logiciels'] ? explode(',', $row['Logiciels']) : [],
                 'photo' => $row['Photo'],
                 'portfolio' => $row['Portfolio_url']
             ];

@@ -18,7 +18,7 @@ class FiltreController extends Controller
                 'crea'   => ['label' => 'Créa'],
                 'dev'    => ['label' => 'Dev'],
             ],
-            'contracts'  => ['Stage', 'Alternance'],
+            'contracts'  => ['Stage', 'Alternance', 'Stage + Alternance'],
             'levels'     => ['B1', 'B2'],
         ]);
     }
