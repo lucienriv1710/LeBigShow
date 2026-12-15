@@ -283,6 +283,15 @@ function openCandidateModal(candidate) {
   if (candidate.linkedin) {
     links.insertAdjacentHTML('beforeend', `<a href="${esc(candidate.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
   }
+  if (candidate.portfolio && candidate.portfolio !== '#') {
+    links.insertAdjacentHTML('beforeend', `<a href="${esc(candidate.portfolio)}" target="_blank" rel="noopener">Portfolio</a>`);
+  }
+
+  links.insertAdjacentHTML('beforeend',
+    `<form class="candidate-modal__delete" action="?url=supprimerCandidat" method="post" onsubmit="return confirm('Supprimer ce candidat ?')">
+      <input type="hidden" name="id" value="${esc(candidate.id)}">
+      <button type="submit">Supprimer</button>
+    </form>`);
 
   candidateModal.hidden = false;
 }

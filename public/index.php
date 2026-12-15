@@ -24,6 +24,7 @@ match ($url) {
     'pageFiltre' => $filtreController->index(),
     'ajouterCandidat' => $candidatController->create(),
     'sauvegarderCandidat' => $candidatController->store(),
+    'supprimerCandidat' => $candidatController->delete(),
     'wizard'     => $wizardController->index(),
     default      => $homeController->pageErreur(),
 };

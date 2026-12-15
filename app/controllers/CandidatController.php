@@ -124,6 +124,59 @@ class CandidatController extends Controller
         $this->redirect('?url=pageFiltre');
     }
 
+    public function delete(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirect('?url=pageFiltre');
+        }
+
+        $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+        if (!$id) {
+            $_SESSION['candidat_erreur'] = 'Candidat introuvable.';
+            $this->redirect('?url=pageFiltre');
+        }
+
+        $pdo = Database::getInstance()->getConnexion();
+
+        try {
+            $photoStmt = $pdo->prepare(
+                'SELECT C.Photo
+                 FROM Candidature C
+                 INNER JOIN Etudiant E ON E.Id_Etudiant = C.Id_Etudiant
+                 WHERE E.Id_Etudiant = :id
+                 LIMIT 1'
+            );
+            $photoStmt->execute(['id' => $id]);
+            $photo = $photoStmt->fetchColumn();
+
+            $pdo->beginTransaction();
+
+            $candidature = $pdo->prepare('DELETE FROM Candidature WHERE Id_Etudiant = :id');
+            $candidature->execute(['id' => $id]);
+
+            $etudiant = $pdo->prepare('DELETE FROM Etudiant WHERE Id_Etudiant = :id');
+            $etudiant->execute(['id' => $id]);
+
+            $pdo->commit();
+
+            if (is_string($photo) && str_starts_with($photo, 'assets/uploads/')) {
+                $chemin = __DIR__ . '/../../public/' . $photo;
+                if (is_file($chemin)) {
+                    unlink($chemin);
+                }
+            }
+
+            $_SESSION['candidat_success'] = 'Candidat supprimé.';
+        } catch (\Throwable $exception) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            $_SESSION['candidat_erreur'] = 'Impossible de supprimer ce candidat.';
+        }
+
+        $this->redirect('?url=pageFiltre');
+    }
+
     private function liste(string $texte): array
     {
         $liste = [];

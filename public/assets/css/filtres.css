@@ -1034,3 +1034,19 @@ button {
   color: var(--color-white);
   background: var(--ink);
 }
+
+.candidate-modal__delete {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+.candidate-modal__delete button {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  color: #8f244e;
+  background: #fdeaf2;
+  font-size: 13px;
+  font-weight: 800;
+}
