@@ -34,7 +34,7 @@ class WizardController extends Controller
                     'options' => [
                         'stage' => ['Stage', 'Une mission ponctuelle'],
                         'alternance' => ['Alternance', 'Un renfort sur la durée'],
-                        'sans_preference' => ['Je ne sais pas', 'La Manu vous conseille'],
+                        'sans_preference' => ['Stage ou alternance', 'Vous êtes flexible'],
                     ],
                 ],
             ],
