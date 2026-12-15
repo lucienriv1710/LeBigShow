@@ -37,7 +37,7 @@ class CandidatController extends Controller
         $portfolio = trim($_POST['portfolio'] ?? '');
 
         foreach ([$github, $linkedin, $portfolio] as $lien) {
-            if ($lien !== '' && !filter_var($lien, FILTER_VALIDATE_URL)) {
+            if ($lien !== '' && !preg_match('/^https?:\/\/.+/i', $lien)) {
                 $_SESSION['candidat_erreur'] = 'Les liens doivent commencer par https:// ou http://';
                 $this->redirect('?url=ajouterCandidat');
             }
