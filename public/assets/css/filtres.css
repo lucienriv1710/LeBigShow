@@ -1200,18 +1200,20 @@ button {
 
 @media (min-width: 761px) and (min-height: 600px) {
   body {
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-y: auto;
   }
 
   .l-main {
-    height: 100%;
+    height: auto;
   }
 
   .page {
-    height: 100%;
-    min-height: 0;
+    height: auto;
+    min-height: calc(100vh - var(--site-header-height) - var(--site-footer-height));
+    min-height: calc(100svh - var(--site-header-height) - var(--site-footer-height));
     gap: clamp(8px, 1.6svh, 16px);
     padding: clamp(12px, 2.5svh, 24px) clamp(24px, 4vw, 64px);
   }

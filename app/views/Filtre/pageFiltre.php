@@ -13,7 +13,6 @@
         </a>
         <h1>Je découvre</h1>
       </div>
-      <a class="candidate-add" href="?url=ajouterCandidat">Ajouter candidat</a>
     </header>
 
     <nav class="filters" aria-label="Filtres">
