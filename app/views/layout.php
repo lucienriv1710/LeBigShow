@@ -18,6 +18,15 @@
 
 <body>
     <div class="l-main">
+        <header class="site-header">
+            <a class="site-header__brand" href="?url=index" aria-label="Adopte un étudiant, accueil">
+                <img
+                    class="site-header__logo"
+                    src="<?= $baseUrl ?>/assets/img/logo-adopte-etudiant.svg?v=<?= filemtime(__DIR__ . '/../../public/assets/img/logo-adopte-etudiant.svg') ?>"
+                    alt="Adopte un étudiant">
+            </a>
+            <a class="site-header__action" href="?url=pageFiltre">Découvrir</a>
+        </header>
         <?= $content ?>
     </div>
 

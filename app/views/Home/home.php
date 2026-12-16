@@ -1,8 +1,3 @@
-<header>
-    <img src="<?= $baseUrl ?>/assets/img/logo-adopte-etudiant.svg?v=<?= filemtime(__DIR__ . '/../../../public/assets/img/logo-adopte-etudiant.svg') ?>" alt="Adopte un étudiant" class="logo" />
-    <a href="?url=pageFiltre" class="bouton">Découvrir</a>
-</header>
-
 <main class="home-content">
     <section class="hero">
         <section class="hero__line">
