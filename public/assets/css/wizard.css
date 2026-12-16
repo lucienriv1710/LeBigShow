@@ -159,6 +159,12 @@
     border-radius: var(--radius-card);
 }
 
+/* Texte centré dans la partie visible de la carte (le bas est recouvert par la carte suivante,
+   et l'onglet de la carte suivante ne doit pas mordre sur le sous-titre) */
+.cards--stack .card:not(:last-child) > * {
+    translate: 0 calc(var(--card-overlap, 0px) / 2 - 4px);
+}
+
 .cards--stack .card::before {
     content: "";
     position: absolute;
@@ -209,6 +215,10 @@
     font: inherit;
     font-weight: var(--fw-semibold);
     cursor: pointer;
+}
+
+.title {
+    font-size: 3px;
 }
 
 /* ===== Résultats : profils qui correspondent ===== */
@@ -499,6 +509,7 @@
         --tab-width: 100px;
         --tab-height: 26px;
         --tab-top: -24px;
+        --card-overlap: clamp(-40px, -5svh, -24px);
         flex: none;
         width: min(100%, 860px);
         min-height: 0;
@@ -510,9 +521,9 @@
 
     .cards--stack .card {
         flex: none;
-        min-height: 78px;
-        padding-block: clamp(8px, 1.3svh, 14px);
-        margin-top: clamp(-12px, -1.2svh, -8px);
+        min-height: 0;
+        padding-block: clamp(20px, 5.6svh, 52px);
+        margin-top: var(--card-overlap);
     }
 
     .cards--stack .card:first-child {
@@ -520,11 +531,11 @@
     }
 
     .cards--stack .card > div > strong {
-        font-size: clamp(18px, 1.8vw, 25px);
+        font-size: clamp(20px, 3.4svh, 28px);
     }
 
     .cards--stack .card > div > span {
-        font-size: clamp(13px, 1.1vw, 15px);
+        font-size: clamp(14px, 2.2svh, 17px);
     }
 
     .error {

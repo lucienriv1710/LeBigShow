@@ -18,6 +18,10 @@ header {
     border-width: var(--space-3xs);
     border-color: var(--color-pure-black);
     padding: var(--home-button-padding);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
 header .logo {
@@ -50,17 +54,17 @@ b {
     align-items: center;
 }
 
-.under-hero{
+.under-hero {
     justify-content: center;
     display: flex;
 }
 
-.under-hero .bouton{
+.under-hero .bouton {
     padding: 15px 60px;
     margin-left: 20px;
 }
 
-.under-hero .bouton:hover{
+.under-hero .bouton:hover {
     border-bottom: 1px dotted #ccc;
     filter: brightness(.8);
 }
@@ -80,13 +84,13 @@ b {
     background-color: var(--color-blue);
 }
 
-.teal{
+.teal {
     background-color: var(--color-teal);
     color: var(--color-black);
     border: none
 }
 
-.white{
+.white {
     background-color: var(--color-white);
 }
 
@@ -99,14 +103,14 @@ b {
     overflow: hidden;
 }
 
-.l-main:has(> .hero) > header {
+.l-main:has(> .hero)>header {
     align-items: center;
     justify-content: center;
     gap: 16px;
     padding: clamp(12px, 2.5vh, 24px) clamp(16px, 4vw, 56px);
 }
 
-.l-main:has(> .hero) > header .logo {
+.l-main:has(> .hero)>header .logo {
     width: min(190px, 42vw);
     height: auto;
 }
@@ -179,11 +183,11 @@ b {
         overflow: visible;
     }
 
-    .l-main:has(> .hero) > header {
+    .l-main:has(> .hero)>header {
         padding: 12px 16px;
     }
 
-    .l-main:has(> .hero) > header .logo {
+    .l-main:has(> .hero)>header .logo {
         width: min(150px, 44vw);
     }
 
@@ -247,17 +251,17 @@ b {
     overflow: hidden;
 }
 
-.l-main:has(> .home-content) > header {
+.l-main:has(> .home-content)>header {
     justify-content: space-between;
     padding: 4px 12px 0;
 }
 
-.l-main:has(> .home-content) > header .logo {
+.l-main:has(> .home-content)>header .logo {
     width: clamp(150px, 7vw, 132px);
     height: auto;
 }
 
-.l-main:has(> .home-content) > header .bouton {
+.l-main:has(> .home-content)>header .bouton {
     min-height: 52px;
     padding: 10px 24px;
     border-width: 1px;
@@ -335,15 +339,15 @@ b {
         overflow: visible;
     }
 
-    .l-main:has(> .home-content) > header {
+    .l-main:has(> .home-content)>header {
         padding: 12px 14px 0;
     }
 
-    .l-main:has(> .home-content) > header .logo {
+    .l-main:has(> .home-content)>header .logo {
         width: clamp(96px, 32vw, 124px);
     }
 
-    .l-main:has(> .home-content) > header .bouton {
+    .l-main:has(> .home-content)>header .bouton {
         min-height: 42px;
         padding: 8px 16px;
     }
@@ -411,4 +415,3 @@ b {
         min-height: 64px;
     }
 }
-
