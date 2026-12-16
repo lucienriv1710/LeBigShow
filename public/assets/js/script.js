@@ -195,6 +195,13 @@ function tagsHTML(c) {
 }
 
 function cardHTML(c) {
+  const phone = c.phone
+    ? `<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a>`
+    : '<span class="card__contact-empty">Téléphone non renseigné</span>';
+  const email = c.email
+    ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`
+    : '<span class="card__contact-empty">E-mail non renseigné</span>';
+  const contactPanelId = `candidate-contact-${esc(c.id)}`;
   const photo = c.photo
     ? `<img src="${esc(c.photo)}" alt="Photo de ${esc(c.name)}">`
     : `<svg class="mascot" viewBox="0 0 220 220" role="img" aria-label="Illustration de ${esc(c.name)}">
@@ -226,6 +233,19 @@ function cardHTML(c) {
     ? `<a class="card__cta" href="${esc(c.portfolio)}" target="_blank" rel="noopener">Voir le portfolio</a>`
     : '<span class="card__cta" aria-disabled="true">Portfolio non renseigné</span>';
   return `
+    <div class="card__contact">
+      <button class="card__contact-toggle" type="button" aria-label="Afficher les coordonnées de ${esc(c.name)}" aria-expanded="false" aria-controls="${contactPanelId}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 7.5V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v1.5"/>
+          <path d="M3 9h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 9Z"/>
+        </svg>
+      </button>
+      <div class="card__contact-panel" id="${contactPanelId}" role="region" aria-label="Coordonnées de ${esc(c.name)}" hidden>
+        <strong>Contacter ${esc(c.name)}</strong>
+        ${phone}
+        ${email}
+      </div>
+    </div>
     <div class="card__photo">${photo}<div class="card__tags">${tagsHTML(c)}</div></div>
     <div class="card__body">
       <h2 class="card__name">${esc(c.name)}</h2>
@@ -238,8 +258,11 @@ function cardHTML(c) {
 }
 
 function peekHTML(c) {
+  const photo = c.photo
+    ? `<img class="peek__photo-image" src="${esc(c.photo)}" alt="" loading="lazy">`
+    : '';
   return `
-    <span class="peek__photo" style="background:${CATEGORIES[c.category].tint}"></span>
+    <span class="peek__photo" style="background:${CATEGORIES[c.category].tint}">${photo}</span>
     <span class="peek__tags">${tagsHTML(c)}</span>
     <span class="peek__name">${esc(c.name)}</span>
     <span class="peek__headline">${esc(c.headline)}</span>`;
@@ -260,6 +283,13 @@ function render() {
   state.index = mod(state.index, candidates.length);
   card.className = 'card';
   card.innerHTML = cardHTML(candidates[state.index]);
+  const contactToggle = card.querySelector('.card__contact-toggle');
+  const contactPanel = card.querySelector('.card__contact-panel');
+  contactToggle?.addEventListener('click', () => {
+    const expanded = contactToggle.getAttribute('aria-expanded') === 'true';
+    contactToggle.setAttribute('aria-expanded', String(!expanded));
+    contactPanel.hidden = expanded;
+  });
 
   const hasNeighbours = candidates.length > 1;
   prevBtn.hidden = nextBtn.hidden = !hasNeighbours;

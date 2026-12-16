@@ -15,13 +15,13 @@
 
   <section class="legal-section">
     <h2>Données traitées et finalités</h2>
-    <p>Le site peut traiter le nom, le prénom, l’adresse e-mail, la photo, la description, le niveau, la spécialité, le type de contrat recherché, les compétences, les logiciels utilisés, les liens professionnels et, lorsqu’il est fourni, le CV.</p>
+    <p>Le site peut traiter le nom, le prénom, l’adresse e-mail, le numéro de téléphone fourni avec consentement, la photo, la description, le niveau, la spécialité, le type de contrat recherché, les compétences, les logiciels utilisés, les liens professionnels et, lorsqu’il est fourni, le CV.</p>
     <p>Ces informations servent à créer et afficher les profils étudiants afin de les présenter aux personnes qui consultent la CVthèque et de permettre une prise de contact.</p>
   </section>
 
   <section class="legal-section">
     <h2>Base légale et visibilité des profils</h2>
-    <p>La publication des informations du profil repose sur le consentement explicite de l’étudiant. Les profils et les coordonnées qui y figurent sont visibles publiquement sur le site.</p>
+    <p>La publication des informations du profil repose sur le consentement explicite de l’étudiant. Les profils et les coordonnées qui y figurent sont visibles publiquement sur le site. L’affichage du téléphone requiert une case de consentement distincte dans le formulaire.</p>
     <p>L’étudiant peut retirer son consentement et demander le retrait de son profil à tout moment en écrivant à l’adresse de contact ci-dessus. Le retrait n’affecte pas la licéité des traitements effectués avant celui-ci.</p>
   </section>
 

@@ -288,6 +288,77 @@ button {
   padding: 8px 8px 8px 0;
 }
 
+.card__contact {
+  position: absolute;
+  z-index: 5;
+  top: 16px;
+  right: 16px;
+}
+
+.card__contact-toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--soft);
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.card__contact-toggle:hover,
+.card__contact-toggle[aria-expanded="true"] {
+  color: var(--color-white);
+  background: var(--ink);
+}
+
+.card__contact-toggle svg {
+  width: 21px;
+  height: 21px;
+}
+
+.card__contact-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 48px));
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--filter-divider);
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--color-white);
+  box-shadow: var(--filter-shadow-card);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.card__contact-panel[hidden] {
+  display: none;
+}
+
+.card__contact-panel strong {
+  font-size: 13px;
+}
+
+.card__contact-panel a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card__contact-panel a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card__contact-empty {
+  color: var(--muted);
+}
+
 .card__name {
   margin: 0;
   font-size: 52px;
@@ -364,6 +435,7 @@ button {
   background: var(--color-white);
   box-shadow: var(--filter-shadow-peek);
   opacity: 0.55;
+  cursor: pointer;
   text-align: left;
   transition: opacity 220ms ease;
 }
@@ -386,9 +458,26 @@ button {
 }
 
 .peek__photo {
+  position: relative;
   width: 100%;
   height: 190px;
+  display: block;
+  overflow: hidden;
   border-radius: 20px;
+}
+
+.peek__photo-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 12%;
+  transition: transform 220ms ease;
+}
+
+.peek:hover .peek__photo-image,
+.peek:focus-visible .peek__photo-image {
+  transform: scale(1.04);
 }
 
 .peek__tags {

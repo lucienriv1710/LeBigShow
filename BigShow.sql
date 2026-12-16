@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS Etudiant (
     Prenom VARCHAR(100) NULL,
     Description VARCHAR(255) NULL,
     Email VARCHAR(255) NOT NULL UNIQUE,
+    Telephone VARCHAR(30) NULL,
     Id_Classe INT UNSIGNED NOT NULL,
     Id_Specialite INT UNSIGNED NOT NULL,
     PRIMARY KEY (Id_Etudiant),
@@ -70,6 +71,9 @@ CREATE TABLE IF NOT EXISTS Demande (
 ALTER TABLE Etudiant
     MODIFY Nom VARCHAR(100) NULL,
     MODIFY Prenom VARCHAR(100) NULL;
+
+ALTER TABLE Etudiant
+    ADD COLUMN IF NOT EXISTS Telephone VARCHAR(30) NULL;
 
 ALTER TABLE Candidature
     MODIFY Logiciels VARCHAR(255) NULL;
@@ -247,6 +251,39 @@ JOIN (
     UNION ALL SELECT 'bastienberceron@gmail.com', 'assets/uploads/bastien.png'
 ) Photos ON Photos.Email = E.Email
 SET C.Photo = Photos.Photo;
+
+UPDATE Candidature C
+JOIN Etudiant E ON E.Id_Etudiant = C.Id_Etudiant
+SET C.Portfolio_url = 'https://corentin-courard-portfolio.vercel.app/'
+WHERE E.Email = 'corentin.courard1@gmail.com';
+
+UPDATE Etudiant
+SET Telephone = '0768687504'
+WHERE Email = 'lucienriv1710@gmail.com';
+
+UPDATE Etudiant
+SET Telephone = '0769157333'
+WHERE Email = 'corentin.courard1@gmail.com';
+
+UPDATE Etudiant
+SET Telephone = '0648300183'
+WHERE Email = 'benjaminayme25@gmail.com';
+
+UPDATE Etudiant
+SET Telephone = '0624034363'
+WHERE Email = 'telmo.berland@gmail.com';
+
+UPDATE Etudiant
+SET Telephone = '0781313300'
+WHERE Email = 'adem.merhom@lamanu-student.fr';
+
+UPDATE Etudiant
+SET Telephone = '06 49 25 90 39'
+WHERE Email = 'angemokhtar2800@gmail.com';
+
+UPDATE Etudiant
+SET Telephone = '0778928712'
+WHERE Email = 'bastienberceron@gmail.com';
 
 SELECT ALL
     E.Nom,

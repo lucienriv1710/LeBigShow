@@ -30,6 +30,16 @@
     </label>
 
     <label>
+      Téléphone (facultatif)
+      <input type="tel" name="telephone" autocomplete="tel" placeholder="+33 6 12 34 56 78">
+    </label>
+
+    <label class="candidate-consent">
+      <input type="checkbox" name="telephone_public" value="1">
+      J’accepte que mon numéro soit affiché publiquement dans la CVthèque.
+    </label>
+
+    <label>
       Photo
       <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required>
     </label>
