@@ -17,6 +17,8 @@ try {
                 E.Id_Etudiant,
                 E.Prenom,
                 E.Nom,
+                E.Email,
+                E.Telephone,
                 E.Description,
                 C.Headline,
                 C.Competences,
@@ -61,6 +63,8 @@ try {
             $candidates[] = [
                 'id' => $row['Id_Etudiant'],
                 'name' => trim($row['Prenom'] . ' ' . $row['Nom']) ?: 'Candidat anonyme',
+                'email' => $row['Email'],
+                'phone' => $row['Telephone'] ?? '',
                 'category' => $categoryKey,
                 'contract' => $row['Contract'],
                 'level' => $row['Level'],

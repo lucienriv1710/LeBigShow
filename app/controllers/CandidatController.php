@@ -13,7 +13,6 @@ class CandidatController extends Controller
         render('Candidat/formulaire', [
             'title' => 'Ajouter un candidat',
             'styles' => ['filtres.css', 'formulaire-candidat.css'],
-            'showFooter' => false,
         ]);
     }
 
@@ -26,6 +25,12 @@ class CandidatController extends Controller
         $prenom = trim($_POST['prenom'] ?? '');
         $nom = trim($_POST['nom'] ?? '');
         $email = trim($_POST['email'] ?? '');
+        $telephoneInput = $_POST['telephone'] ?? '';
+        if (!is_string($telephoneInput)) {
+            $_SESSION['candidat_erreur'] = 'Veuillez saisir un numéro de téléphone valide.';
+            $this->redirect('?url=ajouterCandidat');
+        }
+        $telephone = trim($telephoneInput);
         $description = trim($_POST['description'] ?? '');
         $niveau = trim($_POST['niveau'] ?? '');
         $contrat = trim($_POST['contrat'] ?? '');
@@ -41,6 +46,15 @@ class CandidatController extends Controller
                 $_SESSION['candidat_erreur'] = 'Les liens doivent commencer par https:// ou http://';
                 $this->redirect('?url=ajouterCandidat');
             }
+        }
+
+        if ($telephone !== '' && !preg_match('/^\+?[0-9\s().-]{6,24}$/', $telephone)) {
+            $_SESSION['candidat_erreur'] = 'Veuillez saisir un numéro de téléphone valide.';
+            $this->redirect('?url=ajouterCandidat');
+        }
+        if ($telephone !== '' && ($_POST['telephone_public'] ?? '') !== '1') {
+            $_SESSION['candidat_erreur'] = 'Le candidat doit accepter l’affichage public de son numéro.';
+            $this->redirect('?url=ajouterCandidat');
         }
 
         if ($prenom === '' || $nom === '' || $email === '' || $description === ''
@@ -80,14 +94,15 @@ class CandidatController extends Controller
             $pdo->beginTransaction();
 
             $etudiant = $pdo->prepare(
-                'INSERT INTO Etudiant (Nom, Prenom, Description, Email, Id_Classe, Id_Specialite)
-                 VALUES (:nom, :prenom, :description, :email, :classe, :specialite)'
+                'INSERT INTO Etudiant (Nom, Prenom, Description, Email, Telephone, Id_Classe, Id_Specialite)
+                 VALUES (:nom, :prenom, :description, :email, :telephone, :classe, :specialite)'
             );
             $etudiant->execute([
                 'nom' => $nom,
                 'prenom' => $prenom,
                 'description' => $description,
                 'email' => $email,
+                'telephone' => $telephone !== '' ? $telephone : null,
                 'classe' => $idClasse,
                 'specialite' => $idSpecialite,
             ]);
@@ -112,11 +127,15 @@ class CandidatController extends Controller
             ]);
 
             $pdo->commit();
-        } catch (\Throwable $exception) {
+        } catch (\PDOException | \RuntimeException $exception) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
-            $_SESSION['candidat_erreur'] = 'Impossible d’ajouter ce candidat.';
+            error_log('Unable to save candidate: ' . $exception->getMessage());
+            $_SESSION['candidat_erreur'] = $exception instanceof \PDOException
+                && $exception->getCode() === '23000'
+                    ? 'Un candidat utilise déjà cette adresse e-mail.'
+                    : 'Impossible d’ajouter le candidat : vérifiez la base de données et réessayez.';
             $this->redirect('?url=ajouterCandidat');
         }
 
@@ -167,10 +186,11 @@ class CandidatController extends Controller
             }
 
             $_SESSION['candidat_success'] = 'Candidat supprimé.';
-        } catch (\Throwable $exception) {
+        } catch (\PDOException | \RuntimeException $exception) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+            error_log('Unable to delete candidate: ' . $exception->getMessage());
             $_SESSION['candidat_erreur'] = 'Impossible de supprimer ce candidat.';
         }
 

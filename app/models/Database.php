@@ -14,12 +14,12 @@ class Database
 
     private function __construct()
     {
-        $host = getenv('DB_HOST') ?: '127.0.0.1';
-        $dbname = getenv('DB_NAME') ?: 'BigShow';
-        $user = getenv('DB_USER') ?: 'root';
-        $pass = getenv('DB_PASSWORD') ?: 'root';
+        $host = getenv('DB_HOST') ?: '13.140.135.144';
+        $dbname = getenv('DB_NAME') ?: 'etudiant01';
+        $user = getenv('DB_USER') ?: 'etudiant01';
+        $pass = getenv('DB_PASSWORD') ?: 'rcoHdJFKwKWH7SddExfs';
         $charset = 'utf8mb4';
-        $port = getenv('DB_PORT') ?: '3306';
+        $port = getenv('DB_PORT') ?: '3301';
 
         $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=$charset";
 

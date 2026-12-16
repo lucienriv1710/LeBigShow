@@ -123,9 +123,10 @@ class WizardController extends Controller
             'reseaux' => 'Marketing',
             // 'global' absent exprès : "un peu de tout" = pas de filtre sur la spécialité
         ];
+        // Les profils "Stage + Alternance" sont visibles dans les deux cas : ils cherchent les deux.
         $contrats = [
-            'stage' => 'Stage',
-            'alternance' => 'Alternance',
+            'stage' => ['Stage', 'Stage + Alternance'],
+            'alternance' => ['Alternance', 'Stage + Alternance'],
             // 'sans_preference' absent exprès : pas de filtre sur le contrat
         ];
 
@@ -137,8 +138,12 @@ class WizardController extends Controller
             $params['specialite'] = $specialites[$answers['besoin']];
         }
         if (isset($contrats[$answers['contrat']])) {
-            $where[] = 'CO.Intitule = :contrat';
-            $params['contrat'] = $contrats[$answers['contrat']];
+            $placeholders = [];
+            foreach ($contrats[$answers['contrat']] as $i => $intitule) {
+                $placeholders[] = ':contrat' . $i;
+                $params['contrat' . $i] = $intitule;
+            }
+            $where[] = 'CO.Intitule IN (' . implode(', ', $placeholders) . ')';
         }
 
         // Les morceaux du WHERE sont des chaînes écrites ici ; seules les valeurs passent par :param

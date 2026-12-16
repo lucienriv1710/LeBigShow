@@ -13,18 +13,27 @@
     <?php foreach ($styles ?? [] as $style): ?>
         <link rel="stylesheet" href="<?= $assets ?>css/<?= e($style) ?>?v=<?= filemtime($cssDir . $style) ?>">
     <?php endforeach; ?>
+    <link rel="stylesheet" href="<?= $assets ?>css/site.css?v=<?= filemtime($cssDir . 'site.css') ?>">
 </head>
 
 <body>
     <div class="l-main">
+        <header class="site-header">
+            <a class="site-header__brand" href="?url=index" aria-label="Adopte un étudiant, accueil">
+                <img
+                    class="site-header__logo"
+                    src="<?= $baseUrl ?>/assets/img/logo-adopte-etudiant.svg?v=<?= filemtime(__DIR__ . '/../../public/assets/img/logo-adopte-etudiant.svg') ?>"
+                    alt="Adopte un étudiant">
+            </a>
+            <a class="site-header__action" href="?url=pageFiltre">Découvrir</a>
+        </header>
         <?= $content ?>
     </div>
 
-    <?php if ($showFooter ?? true): ?>
-        <footer>
-            <p>&copy; <?= date('Y') ?> Le big show</p>
-        </footer>
-    <?php endif; ?>
+    <footer class="site-footer" aria-label="Informations légales">
+        <a href="?url=mentionsLegales">Mentions légales</a>
+        <a href="?url=confidentialite">Confidentialité</a>
+    </footer>
 
     <?php foreach ($scripts ?? [] as $script): ?>
         <script src="<?= $assets ?>js/<?= e($script) ?>?v=<?= filemtime($jsDir . $script) ?>"></script>
