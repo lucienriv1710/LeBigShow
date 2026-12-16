@@ -143,10 +143,12 @@
 /* ===== Mise en page "stack" (étape 1, cartes empilées + onglets) ===== */
 .cards--stack {
     margin: 0 var(--cards-bleed-stack);
+    /* Le chevauchement doit être au moins égal au rayon d'arrondi : sinon on voit du blanc derrière les coins */
+    --stack-overlap: min(var(--card-overlap, -32px), calc(var(--radius-card) * -1));
 }
 
 .cards--stack .card {
-    margin-top: var(--card-overlap);
+    margin-top: var(--stack-overlap);
     padding-block: var(--card-padding-y-stack);
     border-radius: var(--radius-card) var(--radius-card) 0 0;
 }
@@ -162,7 +164,7 @@
 /* Texte centré dans la partie visible de la carte (le bas est recouvert par la carte suivante,
    et l'onglet de la carte suivante ne doit pas mordre sur le sous-titre) */
 .cards--stack .card:not(:last-child) > * {
-    translate: 0 calc(var(--card-overlap, 0px) / 2 - 4px);
+    translate: 0 calc(var(--stack-overlap, 0px) / 2 - 4px);
 }
 
 .cards--stack .card::before {
@@ -240,6 +242,7 @@
 .match {
     margin-bottom: var(--space-s);
     padding: var(--space-m);
+    border: 2px solid var(--color-black);
     border-radius: var(--radius-card);
     background: var(--color-surface);
 }
@@ -417,6 +420,138 @@
     }
 }
 
+@media (max-width: 767px) {
+    body:has(.wizard) {
+        min-width: 320px;
+    }
+
+    .wizard {
+        min-height: 100svh;
+        padding: max(14px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+    }
+
+    .wizard h1 {
+        max-width: 100%;
+        margin-left: 0;
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .progress {
+        margin: 14px 0 28px;
+    }
+
+    .cards--list {
+        margin-inline: 0;
+    }
+
+    .cards--stack {
+        margin-inline: 0;
+    }
+
+    .cards--stack .card {
+        min-height: clamp(96px, 20svh, 150px);
+        padding-block: clamp(18px, 4svh, 32px);
+    }
+
+    .card > div > strong {
+        font-size: clamp(1.1rem, 5vw, 1.5rem);
+    }
+
+    .card > div > span {
+        font-size: clamp(0.85rem, 3.8vw, 1.05rem);
+    }
+
+    .match {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 359px) {
+    .wizard {
+        padding-inline: 10px;
+    }
+
+    .back,
+    .round-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .wizard h1 {
+        margin-bottom: 20px;
+        font-size: 1.85rem;
+    }
+
+    .progress {
+        gap: 6px;
+        margin: 10px 0 20px;
+    }
+
+    .card {
+        padding-inline: 14px;
+    }
+
+    .cards--stack {
+        --card-overlap: -20px;
+    }
+
+    .match__tags {
+        gap: 6px;
+    }
+
+    .match__tags span {
+        padding-inline: 10px;
+    }
+}
+
+@media (orientation: landscape) and (max-width: 960px) and (max-height: 500px) {
+    .wizard {
+        min-height: 100svh;
+        padding: 8px 14px 12px;
+    }
+
+    .wizard h1 {
+        margin-bottom: 12px;
+        font-size: clamp(1.55rem, 8vh, 2.25rem);
+    }
+
+    .progress {
+        margin: 8px 0 12px;
+    }
+
+    .cards--stack .card {
+        min-height: 82px;
+        padding-block: 14px;
+    }
+
+    .cards--list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .cards--classe {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cards--list .card {
+        min-height: 150px;
+        align-items: flex-start;
+    }
+
+    .recap,
+    .matches {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .recap li,
+    .match {
+        margin: 0;
+        padding: 10px;
+    }
+}
+
 @media (min-width: 768px) and (min-height: 600px) {
     body:has(.wizard) {
         height: 100vh;
@@ -523,7 +658,7 @@
         flex: none;
         min-height: 0;
         padding-block: clamp(20px, 5.6svh, 52px);
-        margin-top: var(--card-overlap);
+        margin-top: var(--stack-overlap);
     }
 
     .cards--stack .card:first-child {
@@ -631,7 +766,8 @@
         width: 100%;
         min-height: 100vh;
         min-height: 100svh;
-        padding: max(12px, env(safe-area-inset-top)) clamp(14px, 4vw, 22px) 20px;
+        --wizard-pad-x: clamp(14px, 4vw, 22px);
+        padding: max(12px, env(safe-area-inset-top)) var(--wizard-pad-x) 20px;
     }
 
     .wizard h1 {
@@ -649,9 +785,13 @@
         padding-block: clamp(14px, 4vh, 22px);
     }
 
-    .cards--list,
-    .cards--stack {
+    .cards--list {
         margin-inline: 0;
+    }
+
+    /* Étape 1 : les cartes touchent les bords de l'écran */
+    .cards--stack {
+        margin-inline: calc(var(--wizard-pad-x) * -1);
     }
 
     .cards--stack .card {
@@ -672,7 +812,8 @@
 
 @media (max-width: 380px) {
     .wizard {
-        padding-inline: 12px;
+        --wizard-pad-x: 12px;
+        padding-inline: var(--wizard-pad-x);
     }
 
     .wizard h1 {

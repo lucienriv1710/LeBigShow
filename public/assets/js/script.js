@@ -13,10 +13,18 @@ const card = document.getElementById('card');
 const prevBtn = document.getElementById('prev');
 const nextBtn = document.getElementById('next');
 const stage = document.querySelector('.stage');
-const candidateModal = document.getElementById('candidate-modal');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const mod = (n, m) => ((n % m) + m) % m;
+
+function safeExternalUrl(value) {
+  try {
+    const url = new URL(String(value || ''));
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch {
+    return '';
+  }
+}
 // ---------- Animations ----------
 // Principe : on ne déplace plus les vraies cartes. On crée des "fantômes" (clones) qui jouent
 // l'animation, pendant que la vraie carte affiche déjà la nouvelle candidature.
@@ -222,9 +230,26 @@ function cardHTML(c) {
         </g>
         <path d="M91 168c11 18 29 18 38 0" fill="none" stroke="#12100b" stroke-width="10" stroke-linecap="round"/>
       </svg><span class="card__photo-label">Photo de ${esc(c.name)}</span>`;
-  const portfolio = c.portfolio && c.portfolio !== '#'
-    ? `<a class="card__cta" href="${esc(c.portfolio)}" target="_blank" rel="noopener">Voir le portfolio</a>`
+  const portfolioUrl = safeExternalUrl(c.portfolio);
+  const portfolio = portfolioUrl
+    ? `<a class="card__cta" href="${esc(portfolioUrl)}" target="_blank" rel="noopener noreferrer">Voir le portfolio</a>`
     : '<span class="card__cta" aria-disabled="true">Portfolio non renseigné</span>';
+  const externalLinks = [
+    ['GitHub', c.github],
+    ['LinkedIn', c.linkedin],
+    ['Portfolio', c.portfolio],
+  ].flatMap(([label, value]) => {
+    const url = safeExternalUrl(value);
+    return url
+      ? [`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`]
+      : [];
+  });
+  const links = externalLinks.length
+    ? `<details class="card__links">
+        <summary class="card__links-trigger">Voir tous les liens</summary>
+        <div class="card__links-list">${externalLinks.join('')}</div>
+      </details>`
+    : '';
   return `
     <div class="card__photo">${photo}<div class="card__tags">${tagsHTML(c)}</div></div>
     <div class="card__body">
@@ -233,7 +258,7 @@ function cardHTML(c) {
       <hr>
       <p class="card__meta"><strong>Compétences</strong>${c.skills.map(esc).join(' · ')}</p>
       <p class="card__meta"><strong>Logiciels</strong>${c.tools.map(esc).join(' · ')}</p>
-      ${portfolio}
+      ${portfolio}${links}
     </div>`;
 }
 
@@ -268,46 +293,6 @@ function render() {
     nextBtn.innerHTML = peekHTML(candidates[mod(state.index + 1, candidates.length)]);
   }
 }
-
-function openCandidateModal(candidate) {
-  if (!candidateModal) return;
-  candidateModal.querySelector('#candidate-modal-title').textContent = candidate.name;
-  candidateModal.querySelector('.candidate-modal__description').textContent =
-    candidate.description || candidate.headline || 'Aucune description renseignée.';
-
-  const links = candidateModal.querySelector('.candidate-modal__links');
-  links.innerHTML = '';
-  if (candidate.github) {
-    links.insertAdjacentHTML('beforeend', `<a href="${esc(candidate.github)}" target="_blank" rel="noopener">GitHub</a>`);
-  }
-  if (candidate.linkedin) {
-    links.insertAdjacentHTML('beforeend', `<a href="${esc(candidate.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
-  }
-  if (candidate.portfolio && candidate.portfolio !== '#') {
-    links.insertAdjacentHTML('beforeend', `<a href="${esc(candidate.portfolio)}" target="_blank" rel="noopener">Portfolio</a>`);
-  }
-
-  links.insertAdjacentHTML('beforeend',
-    `<form class="candidate-modal__delete" action="?url=supprimerCandidat" method="post" onsubmit="return confirm('Supprimer ce candidat ?')">
-      <input type="hidden" name="id" value="${esc(candidate.id)}">
-      <button type="submit">Supprimer</button>
-    </form>`);
-
-  candidateModal.hidden = false;
-}
-
-card.addEventListener('click', (event) => {
-  if (event.target.closest('a, button')) return;
-  if (candidates.length > 0) openCandidateModal(candidates[state.index]);
-});
-
-candidateModal?.querySelector('.candidate-modal__close').addEventListener('click', () => {
-  candidateModal.hidden = true;
-});
-
-candidateModal?.addEventListener('click', (event) => {
-  if (event.target === candidateModal) candidateModal.hidden = true;
-});
 
 stage.addEventListener('touchstart', (event) => {
   if (swipeAnimating || event.touches.length !== 1) {
