@@ -13,7 +13,6 @@ class CandidatController extends Controller
         render('Candidat/formulaire', [
             'title' => 'Ajouter un candidat',
             'styles' => ['filtres.css', 'formulaire-candidat.css'],
-            'showFooter' => false,
         ]);
     }
 

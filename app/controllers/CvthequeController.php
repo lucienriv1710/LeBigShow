@@ -64,7 +64,6 @@ class CvthequeController extends Controller
         render('Cvtheque/index', [
             'title' => 'CVthèque',
             'styles' => ['cvtheque.css'],
-            'showFooter' => false,
             'students' => $students,
         ]);
     }
