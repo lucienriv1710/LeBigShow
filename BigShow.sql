@@ -1,4 +1,4 @@
--- Active: 1797342906258@@13.140.135.144@3301@etudiant01
+-- Active: 1797343081738@@13.140.135.144@3306@etudiant01
 USE etudiant01;
 CREATE TABLE IF NOT EXISTS Specialite (
     Id_Specialite INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -265,3 +265,5 @@ FROM Etudiant E
 JOIN Candidature ON E.Id_Etudiant = Candidature.Id_Etudiant
 JOIN Contrat C ON C.Id_Contrat = Candidature.Id_Contrat
 ORDER BY E.Nom, E.Prenom;
+
+SELECT * FROM Demande;
