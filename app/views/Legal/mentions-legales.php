@@ -1,8 +1,6 @@
 <main class="legal-page">
-  <a class="legal-page__back" href="?url=index">Retour à l’accueil</a>
   <header class="legal-page__header">
-    <p class="legal-page__eyebrow">Adopte un étudiant</p>
-    <h1>Mentions légales</h1>
+  <h1>Mentions légales</h1>
     <p>Informations relatives à l’édition et à l’hébergement du site.</p>
   </header>
 

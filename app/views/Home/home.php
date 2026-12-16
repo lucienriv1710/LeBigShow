@@ -1,8 +1,3 @@
-<header>
-    <img src="<?= $baseUrl ?>/assets/img/logo-adopte-etudiant.svg?v=<?= filemtime(__DIR__ . '/../../../public/assets/img/logo-adopte-etudiant.svg') ?>" alt="Adopte un étudiant" class="logo" />
-    <a href="?url=pageFiltre" class="bouton">Découvrir</a>
-</header>
-
 <main class="home-content">
     <section class="hero">
         <section class="hero__line">
@@ -17,7 +12,7 @@
             <h1><b>à trouver</b></h1>
         </section>
 
-        <p>Stages & alternances B1/B2 · Sans frais de recrutement</p>
+        <p>Stages & alternances 1ére année ou 2ème année · Sans frais de recrutement</p>
     </section>
     <section class="under-hero">
         <a href="?url=wizard" class="bouton teal">Trouver mon profil idéal</a>

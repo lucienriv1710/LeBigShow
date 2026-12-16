@@ -13,16 +13,6 @@
         </a>
         <h1>Je découvre</h1>
       </div>
-      <div class="candidate-modal" id="candidate-modal" hidden>
-        <div class="candidate-modal__panel" role="dialog" aria-modal="true" aria-labelledby="candidate-modal-title">
-          <div class="candidate-modal__top">
-            <h2 id="candidate-modal-title"></h2>
-            <button class="candidate-modal__close" type="button" aria-label="Fermer">&times;</button>
-          </div>
-          <p class="candidate-modal__description"></p>
-          <div class="candidate-modal__links"></div>
-        </div>
-      </div>
       <a class="candidate-add" href="?url=ajouterCandidat">Ajouter candidat</a>
     </header>
 

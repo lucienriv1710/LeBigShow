@@ -348,7 +348,7 @@ b {
     }
 
     .l-main:has(> .home-content)>header {
-        padding: 12px 14px 0;
+        padding: 12px clamp(14px, 4vw, 24px) 0;
     }
 
     .l-main:has(> .home-content)>header .logo {
@@ -365,8 +365,24 @@ b {
         padding: 8px 16px max(18px, env(safe-area-inset-bottom));
     }
 
+    .home-content .hero {
+        width: 100%;
+    }
+
+    .home-content .hero__line {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 4px;
+    }
+
+    .home-content .hero__line h1 {
+        white-space: normal;
+    }
+
     .home-content .hero h1 {
         font-size: clamp(1.7rem, 8vw, 2.7rem);
+        line-height: 1.05;
     }
 
     .home-content .hero section {
@@ -393,6 +409,155 @@ b {
     .home-content .under-hero .bouton {
         min-height: 46px;
         padding: 8px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .l-main:has(> .home-content)>header {
+        align-items: center;
+    }
+
+    .l-main:has(> .home-content)>header .logo {
+        width: clamp(88px, 31vw, 112px);
+    }
+
+    .l-main:has(> .home-content)>header .bouton {
+        max-width: 120px;
+        padding-inline: 12px;
+    }
+
+    .home-content .hero__line + .hero__line {
+        margin-top: 8px;
+    }
+
+    .home-content .hero section {
+        gap: 6px;
+    }
+
+    .home-content .break {
+        flex: 0 0 auto;
+    }
+}
+
+@media (max-width: 359px) {
+    .l-main:has(> .home-content)>header {
+        padding-inline: 10px;
+    }
+
+    .l-main:has(> .home-content)>header .logo {
+        width: 84px;
+    }
+
+    .l-main:has(> .home-content)>header .bouton {
+        min-height: 38px;
+        max-width: 108px;
+        padding-inline: 9px;
+        font-size: 12px;
+    }
+
+    .home-content {
+        gap: 12px;
+        padding-inline: 10px;
+    }
+
+    .home-content .hero h1 {
+        font-size: 1.55rem;
+    }
+
+    .home-content .hero section {
+        gap: 4px;
+    }
+
+    .home-content .hero p {
+        max-width: 29ch;
+        font-size: 12px;
+    }
+
+    .home-content .break {
+        width: 36px;
+        height: 18px;
+    }
+
+    .home-content .under-hero {
+        width: 100%;
+    }
+}
+
+@media (min-width: 360px) and (max-width: 420px) {
+    .home-content .hero h1 {
+        font-size: clamp(1.7rem, 7.5vw, 2.1rem);
+    }
+}
+
+@media (min-width: 421px) and (max-width: 600px) {
+    .home-content {
+        padding-inline: clamp(16px, 6vw, 32px);
+    }
+
+    .home-content .hero h1 {
+        font-size: clamp(2.15rem, 8vw, 2.7rem);
+    }
+
+    .home-content .under-hero {
+        max-width: 420px;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+    .l-main:has(> .home-content) {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow: visible;
+    }
+
+    .l-main:has(> .home-content)>header {
+        padding: 8px 16px 0;
+    }
+
+    .l-main:has(> .home-content)>header .logo {
+        width: 96px;
+    }
+
+    .l-main:has(> .home-content)>header .bouton {
+        min-height: 38px;
+        padding: 6px 14px;
+    }
+
+    .home-content {
+        gap: 10px;
+        padding: 6px 16px 14px;
+        justify-content: center;
+    }
+
+    .home-content .hero h1 {
+        font-size: clamp(1.55rem, 9vh, 2.45rem);
+        line-height: 1;
+    }
+
+    .home-content .hero__line + .hero__line {
+        margin-top: 4px;
+    }
+
+    .home-content .hero p {
+        margin-top: 6px;
+    }
+
+    .home-content .under-hero {
+        width: min(100%, 420px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .home-content .under-hero .bouton {
+        min-height: 40px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .home-content .break {
+        width: clamp(38px, 10vh, 52px);
+        height: clamp(18px, 5vh, 24px);
     }
 }
 
