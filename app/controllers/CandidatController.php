@@ -112,11 +112,15 @@ class CandidatController extends Controller
             ]);
 
             $pdo->commit();
-        } catch (\Throwable $exception) {
+        } catch (\PDOException | \RuntimeException $exception) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
-            $_SESSION['candidat_erreur'] = 'Impossible d’ajouter ce candidat.';
+            error_log('Unable to save candidate: ' . $exception->getMessage());
+            $_SESSION['candidat_erreur'] = $exception instanceof \PDOException
+                && $exception->getCode() === '23000'
+                    ? 'Un candidat utilise déjà cette adresse e-mail.'
+                    : 'Impossible d’ajouter le candidat : vérifiez la base de données et réessayez.';
             $this->redirect('?url=ajouterCandidat');
         }
 
@@ -167,10 +171,11 @@ class CandidatController extends Controller
             }
 
             $_SESSION['candidat_success'] = 'Candidat supprimé.';
-        } catch (\Throwable $exception) {
+        } catch (\PDOException | \RuntimeException $exception) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+            error_log('Unable to delete candidate: ' . $exception->getMessage());
             $_SESSION['candidat_erreur'] = 'Impossible de supprimer ce candidat.';
         }
 
