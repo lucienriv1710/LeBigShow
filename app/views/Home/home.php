@@ -1,6 +1,6 @@
 <header>
     <img src="<?= $baseUrl ?>/assets/img/logo-adopte-etudiant.svg?v=<?= filemtime(__DIR__ . '/../../../public/assets/img/logo-adopte-etudiant.svg') ?>" alt="Adopte un étudiant" class="logo" />
-    <a href="?url=pageFiltre" class="bouton">Découvrir</a>
+    <a href="?url=cvtheque" class="bouton">Voir la CVthèque</a>
 </header>
 
 <main class="home-content">

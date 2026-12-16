@@ -51,7 +51,7 @@
     </main>
 
     <footer class="bottom">
-      <a class="link" href="?url=pageFiltre">Voir toute la CVthèque</a>
+      <a class="link" href="?url=cvtheque">Voir la CVthèque complète</a>
       <div class="bottom__actions">
         <button class="btn btn--outline" id="random">Aléatoire</button>
         <a class="btn btn--dark" href="mailto:contact@lamanu.fr">Contacter La Manu</a>

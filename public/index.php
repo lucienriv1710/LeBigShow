@@ -5,6 +5,7 @@ require_once __DIR__ . '/../app/helpers/render.php';
 require_once __DIR__ . '/../app/helpers/hydrate.php';
 
 use App\Controllers\CandidatController;
+use App\Controllers\CvthequeController;
 use App\Controllers\FiltreController;
 use App\Controllers\HomeController;
 use App\Controllers\WizardController;
@@ -19,10 +20,12 @@ $homeController   = new HomeController();
 $filtreController = new FiltreController();
 $wizardController = new WizardController();
 $candidatController = new CandidatController();
+$cvthequeController = new CvthequeController();
 
 match ($url) {
     'index'      => $homeController->index(),
     'pageFiltre' => $filtreController->index(),
+    'cvtheque' => $cvthequeController->index(),
     'ajouterCandidat' => $candidatController->create(),
     'sauvegarderCandidat' => $candidatController->store(),
     'supprimerCandidat' => $candidatController->delete(),
