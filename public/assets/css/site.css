@@ -23,6 +23,7 @@ body > .l-main {
     justify-content: space-between;
     gap: 16px;
     padding: 8px clamp(16px, 4vw, 56px);
+    background: var(--color-white);
 }
 
 .site-header__brand {
