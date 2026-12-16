@@ -1,0 +1,107 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+body > .l-main {
+    width: 100%;
+    min-width: 0;
+    flex: 1 0 auto;
+}
+
+.site-footer {
+    min-height: 36px;
+    flex: 0 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 6px 12px;
+    border-top: 1px solid rgb(18 16 11 / 8%);
+    color: var(--muted);
+    background: var(--color-white);
+    font-family: var(--font);
+    font-size: 11px;
+    line-height: 1;
+}
+
+.site-footer a {
+    padding: 4px 6px;
+    border-radius: 999px;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+    color: var(--ink);
+    background: var(--soft);
+}
+
+.site-footer a:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.page {
+    min-height: calc(100vh - 36px);
+    min-height: calc(100svh - 36px);
+}
+
+.cvtheque {
+    min-height: calc(100vh - 36px);
+    min-height: calc(100svh - 36px);
+}
+
+.l-main:has(> .home-content) {
+    height: auto;
+    min-height: calc(100vh - 36px);
+    min-height: calc(100svh - 36px);
+}
+
+body:has(.wizard) {
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+}
+
+body:has(.wizard) > .l-main {
+    height: calc(100vh - 26px);
+    height: calc(100svh - 26px);
+    flex: 0 0 auto;
+    overflow: hidden;
+}
+
+body:has(.wizard) > .site-footer {
+    height: 26px;
+    min-height: 26px;
+    flex: 0 0 26px;
+    padding: 3px 12px;
+    font-size: 10px;
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        min-height: 38px;
+        flex-basis: 38px;
+    }
+
+    .page {
+        min-height: calc(100vh - 38px);
+        min-height: calc(100svh - 38px);
+    }
+
+    .cvtheque {
+        min-height: calc(100vh - 38px);
+        min-height: calc(100svh - 38px);
+    }
+
+    .l-main:has(> .home-content) {
+        min-height: calc(100vh - 38px);
+        min-height: calc(100svh - 38px);
+    }
+}

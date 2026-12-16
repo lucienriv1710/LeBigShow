@@ -11,7 +11,6 @@ class HomeController extends Controller
         render('Home/home', [
             'title'      => 'Accueil',
             'styles'     => ['accueil.css'],
-            'showFooter' => false,
         ]);
     }
 }

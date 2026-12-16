@@ -12,7 +12,6 @@ class FiltreController extends Controller
             'title'      => 'Je découvre',
             'styles'     => ['filtres.css'],
             'scripts'    => ['script.js'],
-            'showFooter' => false,
             'categories' => [
                 'market' => ['label' => 'Market'],
                 'crea'   => ['label' => 'Créa'],

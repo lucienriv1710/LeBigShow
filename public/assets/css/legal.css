@@ -1,0 +1,120 @@
+.legal-page {
+    width: min(100% - 32px, 900px);
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 56px) 0 48px;
+    color: var(--ink);
+    font-family: var(--font);
+}
+
+.legal-page__back {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.legal-page__back:hover,
+.legal-page a:hover {
+    color: var(--filter-pink);
+}
+
+.legal-page__header {
+    margin: 28px 0 36px;
+}
+
+.legal-page__eyebrow {
+    margin: 0 0 10px;
+    color: var(--filter-pink);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.legal-page__header h1 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: var(--fw-extrabold);
+    letter-spacing: var(--ls-title);
+    line-height: 1.05;
+    text-align: left;
+}
+
+.legal-page__header > p:last-child {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: var(--fw-light);
+    line-height: 1.6;
+}
+
+.legal-section {
+    margin-top: 18px;
+    padding: clamp(18px, 3vw, 26px);
+    border: 1px solid var(--filter-divider);
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    box-shadow: var(--filter-shadow-card);
+}
+
+.legal-section h2 {
+    margin: 0 0 14px;
+    color: var(--ink);
+    font-size: 1.08rem;
+    font-weight: var(--fw-extrabold);
+}
+
+.legal-section p,
+.legal-details {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: var(--fw-light);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.legal-section p + p {
+    margin-top: 10px;
+}
+
+.legal-details {
+    display: grid;
+    grid-template-columns: minmax(130px, 0.35fr) 1fr;
+    gap: 8px 18px;
+}
+
+.legal-details dt {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.legal-details dd {
+    margin: 0;
+}
+
+.legal-section a {
+    color: var(--blue);
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.legal-section__source {
+    font-size: 0.78rem !important;
+}
+
+@media (max-width: 560px) {
+    .legal-page {
+        width: min(100% - 24px, 900px);
+    }
+
+    .legal-details {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+
+    .legal-details dd + dt {
+        margin-top: 8px;
+    }
+}

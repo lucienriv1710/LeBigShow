@@ -8,6 +8,7 @@ use App\Controllers\CandidatController;
 use App\Controllers\CvthequeController;
 use App\Controllers\FiltreController;
 use App\Controllers\HomeController;
+use App\Controllers\LegalController;
 use App\Controllers\WizardController;
 use App\Models\Database;
 
@@ -21,11 +22,14 @@ $filtreController = new FiltreController();
 $wizardController = new WizardController();
 $candidatController = new CandidatController();
 $cvthequeController = new CvthequeController();
+$legalController = new LegalController();
 
 match ($url) {
     'index'      => $homeController->index(),
     'pageFiltre' => $filtreController->index(),
     'cvtheque' => $cvthequeController->index(),
+    'mentionsLegales' => $legalController->mentionsLegales(),
+    'confidentialite' => $legalController->confidentialite(),
     'ajouterCandidat' => $candidatController->create(),
     'sauvegarderCandidat' => $candidatController->store(),
     'supprimerCandidat' => $candidatController->delete(),
